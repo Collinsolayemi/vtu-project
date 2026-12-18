@@ -1,0 +1,742 @@
+{
+  "info": {
+    "name": "Adildata Mobile API",
+    "description": "Postman collection for Adildata (https://api.adildata.com.ng) covering Auth, SME & Direct Data, Airtime, Cable TV, Electricity (VTPass), NIN/BVN Slips (Preview & PDF), and FCM Push Notifications.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://api.adildata.com.ng"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "pin",
+      "value": "1234"
+    },
+    {
+      "key": "plan_type_id",
+      "value": "1"
+    },
+    {
+      "key": "other_plan_row_id",
+      "value": "11"
+    },
+    {
+      "key": "other_plan_id",
+      "value": "51"
+    },
+    {
+      "key": "verification_id",
+      "value": "1"
+    },
+    {
+      "key": "push_id",
+      "value": ""
+    },
+    {
+      "key": "electricity_request_id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Auth",
+      "item": [
+        {
+          "name": "Login (auto-saves {{token}})",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "const t = res.token || (res.data && res.data.token) || (res.user && res.user.token);",
+                  "if (t) { pm.collectionVariables.set('token', t); pm.environment.set('token', t); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}"
+            },
+            "url": "{{base_url}}/login.php"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Data & SME Data",
+      "item": [
+        {
+          "name": "Get Data Types (SME / CG / Awoof)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{base_url}}/getDataTypes.php?serviceID=mtn&token={{token}}"
+          }
+        },
+        {
+          "name": "Get SME / Other Data Plans (standalone)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{token}}\",\n  \"plan_id\": \"{{plan_type_id}}\"\n}"
+            },
+            "url": "{{base_url}}/getOtherData.php"
+          }
+        },
+        {
+          "name": "Buy SME / Other Data (standalone buyOtherData.php)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{token}}\",\n  \"id\": \"{{other_plan_row_id}}\",\n  \"plan_id\": \"{{other_plan_id}}\",\n  \"phone\": \"08012345678\",\n  \"pin\": \"{{pin}}\"\n}"
+            },
+            "url": "{{base_url}}/buyOtherData.php"
+          }
+        },
+        {
+          "name": "Get SME / Other Data Plans (api.php)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{base_url}}/api.php?action=other_data_plans&plan_id={{plan_type_id}}"
+          }
+        },
+        {
+          "name": "Buy SME / Other Data (api.php?action=buy_other_data)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"{{other_plan_row_id}}\",\n  \"plan_id\": \"{{other_plan_id}}\",\n  \"phone\": \"08012345678\",\n  \"pin\": \"{{pin}}\"\n}"
+            },
+            "url": "{{base_url}}/api.php?action=buy_other_data"
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"success\": true,\n    \"message\": \"Data purchase successful\",\n    \"balance\": 9500,\n    \"request_id\": \"202612040730abcdef1234\",\n    \"api_used\": \"Bardetech\",\n    \"provider_code\": \"successful\"\n  }\n}"
+            },
+            {
+              "name": "Provider Failure & Wallet Refunded",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"success\": false,\n    \"message\": \"Insufficient balance in provider bucket\",\n    \"balance\": 10000,\n    \"request_id\": \"202612040730abcdef1234\",\n    \"api_used\": \"Bardetech\",\n    \"provider_code\": \"failed\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Direct Data Plans (VTPass)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{base_url}}/getDataPlans.php?network=mtn"
+          }
+        },
+        {
+          "name": "Buy Direct Data (VTPass)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{token}}\",\n  \"network\": \"mtn\",\n  \"variation_code\": \"mtn-10mb-100\",\n  \"phone\": \"08012345678\",\n  \"amount\": 100,\n  \"pin\": \"{{pin}}\"\n}"
+            },
+            "url": "{{base_url}}/buyData.php"
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Data purchase successful\",\n  \"balance\": 9900,\n  \"request_id\": \"202612040730abcdef1234\",\n  \"api_used\": \"vtpass\",\n  \"provider_code\": \"000\"\n}"
+            },
+            {
+              "name": "Provider Failure & Wallet Refunded",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Data purchase failed. Your wallet was refunded.\",\n  \"balance\": 10000,\n  \"request_id\": \"202612040730abcdef1234\",\n  \"api_used\": \"vtpass\",\n  \"provider_code\": \"016\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. Airtime, Cable TV & Electricity (VTPass)",
+      "item": [
+        {
+          "name": "Buy Airtime",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{token}}\",\n  \"network\": \"mtn\",\n  \"phone\": \"08012345678\",\n  \"amount\": 100,\n  \"pin\": \"{{pin}}\"\n}"
+            },
+            "url": "{{base_url}}/buyAirtime.php"
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Airtime purchased successfully\",\n  \"balance\": 9900,\n  \"request_id\": \"202612040730abcdef1234\",\n  \"api_used\": \"vtpass\",\n  \"transaction_id\": \"1764833400\"\n}"
+            },
+            {
+              "name": "Provider Failure & Wallet Refunded",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"message\": \"Airtime failed (wallet refunded): TRANSACTION FAILED\",\n  \"refunded\": true,\n  \"provider_reason\": \"TRANSACTION FAILED\",\n  \"request_id\": \"202612040730abcdef1234\",\n  \"api_used\": \"vtpass\",\n  \"balance\": 10000\n}"
+            }
+          ]
+        },
+        {
+          "name": "Verify Cable Smartcard",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{token}}\",\n  \"serviceID\": \"dstv\",\n  \"billersCode\": \"1212121212\"\n}"
+            },
+            "url": "{{base_url}}/verifySmartCard.php"
+          }
+        },
+        {
+          "name": "Get Cable TV Plans",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{base_url}}/getTvPlans.php?serviceID=dstv"
+          }
+        },
+        {
+          "name": "Buy Cable TV Subscription",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{token}}\",\n  \"serviceID\": \"dstv\",\n  \"billersCode\": \"1212121212\",\n  \"variation_code\": \"dstv-padi\",\n  \"amount\": 4400,\n  \"phone\": \"08012345678\",\n  \"pin\": \"{{pin}}\"\n}"
+            },
+            "url": "{{base_url}}/tvSub.php"
+          }
+        },
+        {
+          "name": "Validate Electricity Meter",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{token}}\",\n  \"serviceID\": \"kano-electric\",\n  \"billersCode\": \"1111111111111\",\n  \"type\": \"prepaid\"\n}"
+            },
+            "url": "{{base_url}}/validateMeter.php"
+          }
+        },
+        {
+          "name": "Purchase Electricity (VTPass)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"purchase\",\n  \"serviceID\": \"kano-electric\",\n  \"billersCode\": \"1111111111111\",\n  \"variation_code\": \"prepaid\",\n  \"amount\": 1000,\n  \"phone\": \"08012345678\",\n  \"pin\": \"{{pin}}\"\n}"
+            },
+            "url": "{{base_url}}/purchaseElectricity.php"
+          }
+        },
+        {
+          "name": "Check / Requery Electricity Status",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"status\",\n  \"request_id\": \"{{electricity_request_id}}\"\n}"
+            },
+            "url": "{{base_url}}/purchaseElectricity.php"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. NIN & BVN Verification & Slips",
+      "item": [
+        {
+          "name": "List Identity Services & Prices",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{base_url}}/api.php?action=identity_services"
+          }
+        },
+        {
+          "name": "Verify NIN (regular / improved / premium / basic)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nin\": \"01234567890\",\n  \"slip_type\": \"regular\",\n  \"pin\": \"{{pin}}\",\n  \"request_id\": \"{{$guid}}\"\n}"
+            },
+            "url": "{{base_url}}/api.php?action=verify_nin"
+          },
+          "response": [
+            {
+              "name": "Success (Regular NIN Slip)",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"id\": 42,\n    \"kind\": \"nin\",\n    \"slip_type\": \"regular\",\n    \"nin\": \"01234567890\",\n    \"first_name\": \"JOHN\",\n    \"last_name\": \"DOE\",\n    \"balance\": 9830\n  }\n}"
+            },
+            {
+              "name": "Provider Incomplete & Refunded",
+              "status": "Bad Gateway",
+              "code": 502,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"status\": \"error\",\n  \"message\": \"The provider returned incomplete NIN slip data. Your wallet was refunded.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Verify BVN (basic / advanced)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bvn\": \"22123456789\",\n  \"variant\": \"basic\",\n  \"pin\": \"{{pin}}\",\n  \"request_id\": \"{{$guid}}\"\n}"
+            },
+            "url": "{{base_url}}/api.php?action=verify_bvn"
+          }
+        },
+        {
+          "name": "Verification History",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{base_url}}/api.php?action=verification_history&limit=20"
+          }
+        },
+        {
+          "name": "Preview NIN Slip (PNG)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{base_url}}/downloadNinSlip.php?id={{verification_id}}&format=preview"
+          }
+        },
+        {
+          "name": "Download NIN Slip (PDF)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{base_url}}/downloadNinSlip.php?id={{verification_id}}&format=pdf"
+          }
+        },
+        {
+          "name": "Preview BVN Slip (PNG)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{base_url}}/downloadBvnSlip.php?id={{verification_id}}&format=preview"
+          }
+        },
+        {
+          "name": "Download BVN Slip (PDF)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{base_url}}/downloadBvnSlip.php?id={{verification_id}}&format=pdf"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. FCM Push Notifications",
+      "item": [
+        {
+          "name": "Register Device Token (Expo / FCM)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fcm_token\": \"ExponentPushToken[exampleToken12345]\",\n  \"platform\": \"android\"\n}"
+            },
+            "url": "{{base_url}}/saveDeviceToken.php"
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Device token saved\",\n  \"provider\": \"fcm\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Send Push to User (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"send\",\n  \"email\": \"{{email}}\",\n  \"title\": \"Test Notification\",\n  \"body\": \"Hello from Adildata API\",\n  \"data\": { \"screen\": \"Notifications\" }\n}"
+            },
+            "url": "{{base_url}}/sendPushToUser.php"
+          },
+          "response": [
+            {
+              "name": "Success (FCM Delivery)",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"push_id\": \"a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4\",\n  \"total_devices\": 1,\n  \"sent\": 1,\n  \"failed\": 0,\n  \"counts\": {\n    \"queued\": 0,\n    \"sending\": 0,\n    \"accepted\": 0,\n    \"provider_confirmed\": 1,\n    \"device_confirmed\": 0,\n    \"failed\": 0,\n    \"unknown\": 0\n  },\n  \"message\": \"Accepted or confirmed: 1. Queued: 0. Failed: 0. Unknown: 0.\"\n}"
+            },
+            {
+              "name": "Failure (Missing Firebase Service Account)",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"push_id\": \"a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4\",\n  \"total_devices\": 1,\n  \"sent\": 0,\n  \"failed\": 1,\n  \"counts\": {\n    \"queued\": 0,\n    \"sending\": 0,\n    \"accepted\": 0,\n    \"provider_confirmed\": 0,\n    \"device_confirmed\": 0,\n    \"failed\": 1,\n    \"unknown\": 0\n  },\n  \"errors\": [\n    {\n      \"provider\": \"fcm\",\n      \"code\": \"FIREBASE_AUTH_UNAVAILABLE\",\n      \"count\": 1\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Broadcast Push (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"send\",\n  \"platform\": \"all\",\n  \"title\": \"Announcement\",\n  \"body\": \"Welcome to Adildata!\",\n  \"data\": { \"screen\": \"Notifications\" }\n}"
+            },
+            "url": "{{base_url}}/broadcastNotification.php"
+          }
+        },
+        {
+          "name": "Check Push Delivery Status (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"status\",\n  \"push_id\": \"{{push_id}}\"\n}"
+            },
+            "url": "{{base_url}}/sendPushToUser.php"
+          },
+          "response": [
+            {
+              "name": "Delivery Status",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"push_id\": \"a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4\",\n  \"total_devices\": 1,\n  \"sent\": 1,\n  \"failed\": 0,\n  \"counts\": {\n    \"queued\": 0,\n    \"sending\": 0,\n    \"accepted\": 0,\n    \"provider_confirmed\": 1,\n    \"device_confirmed\": 0,\n    \"failed\": 0,\n    \"unknown\": 0\n  }\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
