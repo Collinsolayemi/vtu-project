@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Contact Us | Bikyensub</title>
+  <link rel="icon" href="assets/images/fav.png"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root{--green:#10d596;--blue:#2696da;--blue2:#3061ad;--dark:#060C1A;--card:#0D1B2E;--border:rgba(16,213,150,0.2)}
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Inter',sans-serif;background:var(--dark);color:#fff;min-height:100vh}
+    ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:var(--green);border-radius:3px}
+    .g-text{background:linear-gradient(135deg,var(--green),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .tag{display:inline-flex;align-items:center;gap:6px;background:rgba(16,213,150,.1);border:1px solid rgba(16,213,150,.35);color:var(--green);padding:5px 14px;border-radius:50px;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+    .glass{background:rgba(13,27,46,.9);border:1px solid var(--border);backdrop-filter:blur(16px);transition:all .35s}
+    .glass:hover{border-color:rgba(16,213,150,.55);box-shadow:0 16px 40px rgba(16,213,150,.12)}
+    /* Navbar */
+    .navbar{background:rgba(6,12,26,.95);backdrop-filter:blur(24px);border-bottom:1px solid rgba(16,213,150,.15);padding:0 24px;height:68px;display:flex;align-items:center;position:sticky;top:0;z-index:100}
+    .nav-inner{max-width:1200px;margin:0 auto;width:100%;display:flex;align-items:center;justify-content:space-between}
+    .nav-logo img{height:44px;border-radius:0 12px 0;border:2px solid rgba(16,213,150,.45)}
+    .nav-links{display:flex;align-items:center;gap:4px}
+    .nav-link{color:rgba(255,255,255,.75);font-size:.88rem;font-weight:500;text-decoration:none;padding:7px 14px;border-radius:8px;transition:color .25s}
+    .nav-link:hover{color:var(--green)}
+    .nav-link i{margin-right:5px;font-size:.82em}
+    .btn-nav{background:linear-gradient(135deg,var(--green),#059669);color:#fff!important;padding:9px 20px!important;border-radius:10px;font-weight:700;font-size:.88rem;display:flex;align-items:center;gap:7px}
+    /* Hero */
+    .page-hero{background:linear-gradient(135deg,#060C1A,#0a1628,#060C1A);padding:60px 24px;position:relative;overflow:hidden;border-bottom:1px solid rgba(16,213,150,.1)}
+    .page-hero::before{content:'';position:absolute;top:-80px;right:-80px;width:300px;height:300px;background:radial-gradient(circle,rgba(16,213,150,.1),transparent 70%);border-radius:50%}
+    .page-hero::after{content:'';position:absolute;bottom:-60px;left:-60px;width:250px;height:250px;background:radial-gradient(circle,rgba(38,150,218,.08),transparent 70%);border-radius:50%}
+    .hero-content{max-width:1200px;margin:0 auto;position:relative;z-index:1}
+    .breadcrumb{display:flex;align-items:center;gap:6px;margin-top:14px;font-size:.82rem;color:rgba(255,255,255,.45)}
+    .breadcrumb a{color:rgba(255,255,255,.6);text-decoration:none;transition:color .2s}
+    .breadcrumb a:hover{color:var(--green)}
+    .breadcrumb i{font-size:.65em}
+    .breadcrumb .curr{color:var(--green)}
+    /* Main */
+    .main{max-width:1200px;margin:60px auto;padding:0 24px}
+    /* Contact info card */
+    .info-card{border-radius:20px;padding:36px}
+    .info-item{display:flex;align-items:flex-start;gap:16px;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+    .info-item:last-child{border-bottom:none;padding-bottom:0}
+    .info-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+    .ig{background:rgba(16,213,150,.12);color:var(--green);border:1px solid rgba(16,213,150,.25)}
+    .ib{background:rgba(38,150,218,.12);color:var(--blue);border:1px solid rgba(38,150,218,.25)}
+    .io{background:rgba(245,158,11,.12);color:#F59E0B;border:1px solid rgba(245,158,11,.25)}
+    .ip{background:rgba(139,92,246,.12);color:#8B5CF6;border:1px solid rgba(139,92,246,.25)}
+    .info-text h4{color:#fff;font-weight:700;font-size:.93rem;margin-bottom:5px}
+    .info-text a{color:var(--green);text-decoration:none;font-size:.88rem;transition:color .2s}
+    .info-text a:hover{color:#0dc487}
+    .info-text p{color:rgba(255,255,255,.5);font-size:.82rem;margin-top:3px}
+    /* Channel cards */
+    .channels-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:28px}
+    .channel-card{border-radius:14px;padding:22px 18px;text-align:center}
+    .ch-icon{width:52px;height:52px;border-radius:13px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:1.2rem}
+    .channel-card h4{color:#fff;font-weight:700;font-size:.9rem;margin-bottom:6px}
+    .channel-card p{color:rgba(255,255,255,.5);font-size:.8rem;line-height:1.6;margin-bottom:14px}
+    .btn-ch{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:9px;font-weight:700;font-size:.82rem;text-decoration:none;transition:all .25s;border:none;cursor:pointer}
+    .btn-green{background:linear-gradient(135deg,var(--green),#059669);color:#fff;box-shadow:0 4px 14px rgba(16,213,150,.3)}
+    .btn-green:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(16,213,150,.45);color:#fff}
+    .btn-blue{background:linear-gradient(135deg,var(--blue2),var(--blue));color:#fff;box-shadow:0 4px 14px rgba(48,97,173,.3)}
+    .btn-blue:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(48,97,173,.45);color:#fff}
+    /* FAQ */
+    .faq-card{border-radius:20px;padding:36px;margin-top:24px}
+    .faq-item{border-bottom:1px solid rgba(16,213,150,.1);padding:16px 0}
+    .faq-item:last-child{border-bottom:none;padding-bottom:0}
+    .faq-q{display:flex;align-items:center;gap:10px;font-weight:600;font-size:.9rem;color:#fff;margin-bottom:7px}
+    .faq-q i{color:var(--green);font-size:.85em}
+    .faq-a{color:rgba(255,255,255,.55);font-size:.85rem;line-height:1.75;padding-left:24px}
+    /* Footer */
+    footer{background:#050a12;padding:40px 24px 24px;border-top:1px solid rgba(16,213,150,.1);margin-top:80px}
+    .footer-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:24px}
+    .footer-brand img{height:44px;border-radius:0 12px 0;border:2px solid rgba(16,213,150,.35);margin-bottom:12px}
+    .footer-brand p{color:rgba(255,255,255,.4);font-size:.82rem;max-width:260px;line-height:1.6}
+    .footer-links{display:flex;gap:32px;flex-wrap:wrap}
+    .footer-col h5{color:#fff;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+    .footer-col ul{list-style:none}
+    .footer-col ul li{margin-bottom:7px}
+    .footer-col ul li a{color:rgba(255,255,255,.4);text-decoration:none;font-size:.82rem;transition:color .2s;display:flex;align-items:center;gap:6px}
+    .footer-col ul li a i{font-size:.65em;color:var(--green)}
+    .footer-col ul li a:hover{color:var(--green)}
+    .footer-copy{max-width:1200px;margin:20px auto 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.05);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+    .footer-copy p,.footer-copy a{color:rgba(255,255,255,.3);font-size:.78rem;text-decoration:none}
+    .footer-copy a:hover{color:var(--green)}
+    .wa-btn{position:fixed;bottom:28px;right:28px;z-index:999;background:#25D366;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 6px 20px rgba(37,211,102,.5);animation:waPulse 2s ease infinite}
+    @keyframes waPulse{0%,100%{box-shadow:0 6px 20px rgba(37,211,102,.5)}50%{box-shadow:0 6px 32px rgba(37,211,102,.8),0 0 0 8px rgba(37,211,102,.1)}}
+    @media(max-width:768px){.channels-grid{grid-template-columns:1fr}.nav-links a:not(.btn-nav){display:none}.main{margin:40px auto}}
+  </style>
+</head>
+<body>
+
+<a href="https://wa.me/2349119353208" class="wa-btn" target="_blank"><i class="fab fa-whatsapp" style="color:#fff;font-size:1.4rem"></i></a>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="assets/images/stanlogo.jpg" alt="Bikyensub" onerror="this.outerHTML='<span style=&quot;color:var(--green);font-size:1.2rem;font-weight:900&quot;>Bikyensub</span>'"/>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link"><i class="fa fa-home"></i>Home</a>
+      <a href="index.html#services" class="nav-link"><i class="fa fa-th-large"></i>Services</a>
+      <a href="reseller.html" class="nav-link"><i class="fa fa-store"></i>Reseller</a>
+      <a href="contact-us.html" class="nav-link"><i class="fa fa-headset"></i>Contact</a>
+      <a href="https://bikyensub.com.ng/easyfinder/dashboard/login" class="nav-link btn-nav"><i class="fa fa-user-circle"></i>My Account</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<div class="page-hero">
+  <div class="hero-content">
+    <div class="tag" style="margin-bottom:16px"><i class="fa fa-headset"></i> We're Here to Help</div>
+    <h1 style="font-size:clamp(28px,4vw,46px);font-weight:900;margin-bottom:8px">Contact <span class="g-text">Bikyensub</span></h1>
+    <p style="color:rgba(255,255,255,.55);font-size:.95rem">Reach us via WhatsApp, email, or phone. We respond fast — usually within minutes.</p>
+    <div class="breadcrumb">
+      <a href="index.html"><i class="fa fa-home"></i> Home</a>
+      <i class="fa fa-chevron-right"></i>
+      <span class="curr">Contact Us</span>
+    </div>
+  </div>
+</div>
+
+<!-- Main -->
+<div class="main">
+  <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:24px" class="contact-grid">
+
+    <!-- Contact Info -->
+    <div class="info-card glass">
+      <div class="tag" style="margin-bottom:20px"><i class="fa fa-address-card"></i> Get in Touch</div>
+      <h3 style="font-size:1.15rem;font-weight:800;margin-bottom:4px;color:#fff">Reach Out Anytime</h3>
+      <p style="color:rgba(255,255,255,.45);font-size:.85rem;margin-bottom:4px">We're available all week for support and inquiries.</p>
+
+      <div class="info-item">
+        <div class="info-icon ig"><i class="fab fa-whatsapp"></i></div>
+        <div class="info-text">
+          <h4>WhatsApp (Fastest)</h4>
+          <a href="https://wa.me/2349119353208">+234 911 935 3208</a>
+          <p>Chat with us — replies within minutes</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon ib"><i class="fa fa-envelope"></i></div>
+        <div class="info-text">
+          <h4>Email Support</h4>
+          <a href="mailto:support@bikyensub.com.ng">support@bikyensub.com.ng</a>
+          <p>Detailed queries, billing, complaints</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon io"><i class="fa fa-phone"></i></div>
+        <div class="info-text">
+          <h4>Phone</h4>
+          <a href="tel:09119353208">09119353208</a>
+          <p>Mon–Sat, 8am – 8pm WAT</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon ip"><i class="fa fa-map-marker-alt"></i></div>
+        <div class="info-text">
+          <h4>Office Address</h4>
+          <p style="color:rgba(255,255,255,.65);font-size:.88rem;margin:0">Albarka Plaza A17 Farm Center,<br>Kano State, Nigeria</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Support Channels -->
+    <div>
+      <div class="glass" style="border-radius:20px;padding:36px">
+        <div class="tag" style="margin-bottom:20px"><i class="fa fa-life-ring"></i> Support Channels</div>
+        <h3 style="font-size:1.15rem;font-weight:800;margin-bottom:4px;color:#fff">Choose Your Preferred Channel</h3>
+        <p style="color:rgba(255,255,255,.45);font-size:.85rem;margin-bottom:0">Pick the easiest way to reach our team.</p>
+        <div class="channels-grid">
+          <div class="channel-card glass">
+            <div class="ch-icon" style="background:rgba(16,213,150,.12);color:var(--green);border:1px solid rgba(16,213,150,.25)"><i class="fab fa-whatsapp"></i></div>
+            <h4>WhatsApp Chat</h4>
+            <p>Fastest response — usually within 5 minutes</p>
+            <a href="https://wa.me/2349119353208" class="btn-ch btn-green"><i class="fab fa-whatsapp"></i> Chat Now</a>
+          </div>
+          <div class="channel-card glass">
+            <div class="ch-icon" style="background:rgba(38,150,218,.12);color:var(--blue);border:1px solid rgba(38,150,218,.25)"><i class="fa fa-user-circle"></i></div>
+            <h4>My Dashboard</h4>
+            <p>Login to check wallet, transactions &amp; history</p>
+            <a href="https://bikyensub.com.ng/easyfinder/dashboard/login" class="btn-ch btn-blue"><i class="fa fa-sign-in-alt"></i> Go to Dashboard</a>
+          </div>
+          <div class="channel-card glass">
+            <div class="ch-icon" style="background:rgba(245,158,11,.12);color:#F59E0B;border:1px solid rgba(245,158,11,.25)"><i class="fa fa-envelope"></i></div>
+            <h4>Send Email</h4>
+            <p>For detailed complaints or business inquiries</p>
+            <a href="mailto:support@bikyensub.com.ng" class="btn-ch" style="background:linear-gradient(135deg,#d97706,#F59E0B);color:#fff;box-shadow:0 4px 14px rgba(217,119,6,.3)"><i class="fa fa-envelope"></i> Email Us</a>
+          </div>
+          <div class="channel-card glass">
+            <div class="ch-icon" style="background:rgba(139,92,246,.12);color:#8B5CF6;border:1px solid rgba(139,92,246,.25)"><i class="fa fa-user-plus"></i></div>
+            <h4>New Account</h4>
+            <p>Create your free account in the ADILDATA app</p>
+            <a href="https://play.google.com/store/apps/details?id=ng.com.adildatah" class="btn-ch" style="background:linear-gradient(135deg,#6d28d9,#8B5CF6);color:#fff;box-shadow:0 4px 14px rgba(109,40,217,.3)"><i class="fa fa-rocket"></i> Get it on Google Play</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="faq-card glass" style="margin-top:24px">
+    <div class="tag" style="margin-bottom:20px"><i class="fa fa-circle-question"></i> FAQ</div>
+    <h3 style="font-size:1.15rem;font-weight:800;margin-bottom:20px;color:#fff">Frequently Asked Questions</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 32px">
+      <div>
+        <div class="faq-item"><div class="faq-q"><i class="fa fa-circle-check"></i>How do I fund my wallet?</div><p class="faq-a">Login → "Fund Wallet" → bank transfer or card. Credited automatically within seconds.</p></div>
+        <div class="faq-item"><div class="faq-q"><i class="fa fa-circle-check"></i>My transaction failed — what next?</div><p class="faq-a">Failed transactions auto-reverse within 1–5 minutes. Contact us on WhatsApp if not reversed.</p></div>
+        <div class="faq-item"><div class="faq-q"><i class="fa fa-circle-check"></i>How do I become a reseller?</div><p class="faq-a">Create an account in the ADILDATA app, fund your wallet, then WhatsApp us to upgrade your account to reseller/aggregator.</p></div>
+      </div>
+      <div>
+        <div class="faq-item"><div class="faq-q"><i class="fa fa-circle-check"></i>What networks are supported?</div><p class="faq-a">MTN, Airtel, GLO, 9mobile for data/airtime. DSTV, GOTV, Startimes. All electricity DISCOs.</p></div>
+        <div class="faq-item"><div class="faq-q"><i class="fa fa-circle-check"></i>Is Bikyensub secure?</div><p class="faq-a">Yes. SSL encrypted, secure payment gateways. 155,000+ users trust us daily.</p></div>
+        <div class="faq-item"><div class="faq-q"><i class="fa fa-circle-check"></i>Do you have a developer API?</div><p class="faq-a">Yes! WhatsApp us to get API credentials and documentation for VTU, data, electricity integration.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="assets/images/stanlogo.jpg" alt="Bikyensub" onerror="this.outerHTML='<span style=&quot;color:var(--green);font-weight:900;font-size:1.1rem&quot;>Bikyensub</span>'"/>
+      <p>Nigeria's topmost VTU enterprise solution. Buy cheap data, airtime, pay bills &amp; earn commissions.</p>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="index.html"><i class="fa fa-chevron-right"></i>Home</a></li>
+          <li><a href="reseller.html"><i class="fa fa-chevron-right"></i>Reseller</a></li>
+          <li><a href="contact-us.html"><i class="fa fa-chevron-right"></i>Contact Us</a></li>
+          <li><a href="policy.html"><i class="fa fa-chevron-right"></i>Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#"><i class="fa fa-chevron-right"></i>Data Bundle</a></li>
+          <li><a href="#"><i class="fa fa-chevron-right"></i>Airtime</a></li>
+          <li><a href="#"><i class="fa fa-chevron-right"></i>Cable TV</a></li>
+          <li><a href="#"><i class="fa fa-chevron-right"></i>Electricity</a></li>
+          <li><a href="#"><i class="fa fa-chevron-right"></i>Bulk SMS</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-copy">
+    <p>&copy; 2026 <span style="color:var(--green)">Bikyensub</span> — Intellisense Vivid Technologies. All Rights Reserved.</p>
+    <a href="policy.html">Privacy Policy</a>
+  </div>
+</footer>
+
+<style>@media(max-width:768px){.contact-grid{grid-template-columns:1fr!important}}</style>
+</body>
+</html>

@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <meta http-equiv="X-UA-Compatible" content="ie=edge"/>
+  <title>Bikyensub — Cheap Data, Airtime &amp; Bill Payments Nigeria</title>
+  <meta name="description" content="Buy cheap data, airtime, pay DSTV, electricity and earn commissions. Nigeria's #1 VTU platform."/>
+  <link rel="icon" href="assets/images/fav.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root{
+      --green:#10d596;--blue:#2696da;--blue2:#3061ad;--dark:#060C1A;
+      --card:#0D1B2E;--border:rgba(16,213,150,0.2);
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',sans-serif;background:var(--dark);color:#fff;overflow-x:hidden}
+    ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:#0D1B2E}::-webkit-scrollbar-thumb{background:var(--green);border-radius:3px}
+
+    /* ── Preloader ── */
+    #preloader{position:fixed;inset:0;background:var(--dark);z-index:9999;display:flex;align-items:center;justify-content:center;transition:opacity .5s,visibility .5s}
+    #preloader.done{opacity:0;visibility:hidden}
+    .pre-ring{width:52px;height:52px;border:3px solid rgba(16,213,150,.2);border-top-color:var(--green);border-radius:50%;animation:spin .8s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    /* ── Navbar ── */
+    .navbar{background:rgba(6,12,26,.95);backdrop-filter:blur(24px);border-bottom:1px solid rgba(16,213,150,.15);position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 24px;height:68px;display:flex;align-items:center}
+    .nav-inner{max-width:1200px;margin:0 auto;width:100%;display:flex;align-items:center;justify-content:space-between}
+    .nav-logo img{height:46px;border-radius:0 12px 0;border:2px solid rgba(16,213,150,.45)}
+    .nav-links{display:flex;align-items:center;gap:4px}
+    .nav-link{color:rgba(255,255,255,.75);font-size:.88rem;font-weight:500;text-decoration:none;padding:7px 14px;border-radius:8px;transition:all .25s;position:relative}
+    .nav-link::after{content:'';position:absolute;bottom:2px;left:14px;width:0;height:2px;background:var(--green);border-radius:2px;transition:width .3s}
+    .nav-link:hover{color:var(--green)}
+    .nav-link:hover::after{width:calc(100% - 28px)}
+    .nav-link i{margin-right:5px;font-size:.82em}
+    .btn-nav{background:linear-gradient(135deg,var(--green),#059669);color:#fff!important;padding:9px 20px!important;border-radius:10px;font-weight:700;font-size:.88rem;display:flex;align-items:center;gap:7px;transition:all .3s;box-shadow:0 4px 14px rgba(16,213,150,.35)}
+    .btn-nav:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(16,213,150,.5)}
+    .btn-nav::after{display:none!important}
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;border:none;background:none}
+    .hamburger span{display:block;width:24px;height:2px;background:rgba(255,255,255,.8);border-radius:2px;transition:all .3s}
+    .mobile-menu{display:none;position:absolute;top:68px;left:0;right:0;background:rgba(6,12,26,.98);backdrop-filter:blur(24px);border-bottom:1px solid rgba(16,213,150,.2);padding:16px 24px;flex-direction:column;gap:4px}
+    .mobile-menu.open{display:flex}
+
+    /* ── Gradient text ── */
+    .g-text{background:linear-gradient(135deg,var(--green),var(--blue),var(--blue2));background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 3s ease infinite}
+    @keyframes shimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+    /* ── Section tag ── */
+    .tag{display:inline-flex;align-items:center;gap:6px;background:rgba(16,213,150,.1);border:1px solid rgba(16,213,150,.35);color:var(--green);padding:5px 14px;border-radius:50px;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+
+    /* ── Glass card ── */
+    .glass{background:rgba(13,27,46,.9);border:1px solid var(--border);backdrop-filter:blur(16px);transition:all .35s cubic-bezier(.175,.885,.32,1.275)}
+    .glass:hover{border-color:rgba(16,213,150,.65);box-shadow:0 20px 50px rgba(16,213,150,.15),0 0 30px rgba(38,150,218,.1);transform:translateY(-6px)}
+
+    /* ── HERO ── */
+    .hero{min-height:100vh;padding-top:68px;background:linear-gradient(135deg,#060C1A 0%,#0a1628 50%,#060C1A 100%);position:relative;overflow:hidden;display:flex;align-items:center}
+    .hero-bg{position:absolute;inset:0;background-image:url('home/img/bg/1.jpg');background-size:cover;background-position:center;opacity:.05}
+    .blob{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;animation:blobPulse 6s ease-in-out infinite}
+    .blob-1{width:400px;height:400px;background:radial-gradient(circle,rgba(16,213,150,.15),transparent 70%);top:-100px;right:-100px}
+    .blob-2{width:350px;height:350px;background:radial-gradient(circle,rgba(38,150,218,.1),transparent 70%);bottom:-80px;left:-80px;animation-delay:3s}
+    @keyframes blobPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+    .hero-inner{max-width:1200px;margin:0 auto;padding:60px 24px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;width:100%;position:relative;z-index:1}
+    .hero-title{font-size:clamp(32px,4vw,58px);font-weight:900;line-height:1.1;margin-bottom:20px}
+    .hero-sub{color:rgba(255,255,255,.65);font-size:1rem;line-height:1.75;margin-bottom:28px}
+    .hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px}
+    .btn-primary{background:linear-gradient(135deg,var(--green),#059669);color:#fff;text-decoration:none;padding:13px 26px;border-radius:10px;font-weight:700;font-size:.92rem;display:inline-flex;align-items:center;gap:8px;transition:all .3s;box-shadow:0 6px 20px rgba(16,213,150,.35);position:relative;overflow:hidden}
+    .btn-primary::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);transition:left .5s}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(16,213,150,.5);color:#fff}
+    .btn-primary:hover::after{left:100%}
+    .btn-outline{border:2px solid rgba(16,213,150,.55);color:var(--green);text-decoration:none;padding:11px 24px;border-radius:10px;font-weight:700;font-size:.92rem;display:inline-flex;align-items:center;gap:8px;transition:all .3s}
+    .btn-outline:hover{background:rgba(16,213,150,.1);border-color:var(--green);box-shadow:0 0 20px rgba(16,213,150,.25);transform:translateY(-2px);color:var(--green)}
+    .hero-counters{display:flex;border:1px solid rgba(16,213,150,.2);border-radius:14px;overflow:hidden;background:rgba(13,27,46,.8)}
+    .hero-counter{flex:1;padding:14px 8px;text-align:center;border-right:1px solid rgba(16,213,150,.15)}
+    .hero-counter:last-child{border-right:none}
+    .h-num{font-size:1.3rem;font-weight:900;color:var(--green);display:block}
+    .h-lbl{font-size:.68rem;color:rgba(255,255,255,.45);margin-top:2px;text-transform:uppercase;letter-spacing:.05em}
+    .hero-img-wrap{position:relative;border-radius:24px;overflow:hidden;border:2px solid rgba(16,213,150,.4);box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 40px rgba(16,213,150,.2)}
+    .hero-slide{position:absolute;inset:0;transition:opacity .8s ease}
+    .hero-slide.active{position:relative}
+    .hero-slide img{width:100%;display:block;max-height:380px;object-fit:cover}
+    .slide-label{position:absolute;bottom:0;left:0;right:0;padding:16px 20px;background:linear-gradient(to top,rgba(6,12,26,.95),transparent)}
+    .slide-label p{color:var(--green);font-weight:700;font-size:.82rem;margin-bottom:3px}
+    .slide-label span{color:rgba(255,255,255,.6);font-size:.78rem}
+
+    /* ── Ticker ── */
+    .ticker{background:linear-gradient(90deg,#0D1B2E,#0a1628,#0D1B2E);border-top:1px solid rgba(16,213,150,.15);border-bottom:1px solid rgba(16,213,150,.15);padding:11px 0;overflow:hidden}
+    .ticker-inner{display:flex;width:max-content;animation:marquee 28s linear infinite}
+    .ticker-item{display:flex;align-items:center;gap:8px;padding:0 28px;color:rgba(255,255,255,.7);font-size:.82rem;font-weight:500;white-space:nowrap;border-right:1px solid rgba(255,255,255,.08)}
+    .ticker-item i{color:var(--green);font-size:.75em}
+    @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+    /* ── Services ── */
+    .services{padding:80px 0}
+    .sec-wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+    .sec-head{text-align:center;margin-bottom:52px}
+    .sec-head h2{font-size:clamp(28px,3.5vw,42px);font-weight:900;margin-bottom:12px}
+    .sec-head p{color:rgba(255,255,255,.55);font-size:.95rem;max-width:520px;margin:0 auto;line-height:1.7}
+    .svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+    .svc-card{border-radius:18px;padding:28px 20px;text-align:center}
+    .svc-icon{width:64px;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:1.5rem}
+    .svc-icon.green{background:rgba(16,213,150,.12);color:var(--green);border:1px solid rgba(16,213,150,.25)}
+    .svc-icon.blue{background:rgba(38,150,218,.12);color:var(--blue);border:1px solid rgba(38,150,218,.25)}
+    .svc-icon.purple{background:rgba(139,92,246,.12);color:#8B5CF6;border:1px solid rgba(139,92,246,.25)}
+    .svc-icon.orange{background:rgba(245,158,11,.12);color:#F59E0B;border:1px solid rgba(245,158,11,.25)}
+    .svc-card h3{color:#fff;font-weight:700;font-size:.95rem;margin-bottom:8px}
+    .svc-card p{color:rgba(255,255,255,.5);font-size:.83rem;line-height:1.6}
+    .price-chip{display:inline-block;background:rgba(16,213,150,.12);border:1px solid rgba(16,213,150,.35);color:var(--green);padding:2px 10px;border-radius:50px;font-size:.72rem;font-weight:700;margin-top:8px}
+
+    /* ── How it works ── */
+    .hiw{padding:80px 0;background:rgba(13,27,46,.4);border-top:1px solid rgba(16,213,150,.08);border-bottom:1px solid rgba(16,213,150,.08)}
+    .hiw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:48px}
+    .hiw-card{text-align:center;padding:32px 24px;border-radius:20px}
+    .step-num{font-size:3.2rem;font-weight:900;line-height:1;margin-bottom:14px;background:linear-gradient(135deg,var(--green),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .hiw-card h3{color:#fff;font-weight:800;font-size:1.05rem;margin-bottom:10px}
+    .hiw-card p{color:rgba(255,255,255,.55);font-size:.88rem;line-height:1.7}
+    .hiw-icon{width:56px;height:56px;background:linear-gradient(135deg,rgba(16,213,150,.15),rgba(38,150,218,.15));border:1px solid rgba(16,213,150,.25);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:1.3rem;color:var(--green)}
+
+    /* ── Benefits ── */
+    .benefits{padding:80px 0}
+    .benefits-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+    .benefit-card{border-radius:16px;padding:24px}
+    .benefit-card h3{color:#fff;font-weight:700;font-size:.95rem;margin:14px 0 8px;display:flex;align-items:center;gap:8px}
+    .benefit-card h3 i{color:var(--green);font-size:.85em}
+    .benefit-card p{color:rgba(255,255,255,.5);font-size:.85rem;line-height:1.65}
+
+    /* ── Make Money ── */
+    .makemoney{padding:80px 0;background:linear-gradient(180deg,rgba(13,27,46,.5) 0%,transparent 100%)}
+    .mm-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+    .mm-img{border-radius:20px;overflow:hidden;border:2px solid rgba(16,213,150,.25);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+    .mm-img img{width:100%;display:block}
+    .mm-content h2{font-size:clamp(24px,3vw,38px);font-weight:900;margin-bottom:16px;line-height:1.2}
+    .mm-content p{color:rgba(255,255,255,.6);font-size:.93rem;line-height:1.8;margin-bottom:14px}
+    .mm-feature{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
+    .mm-dot{width:28px;height:28px;background:rgba(16,213,150,.15);border:1px solid rgba(16,213,150,.3);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--green);font-size:.75rem;flex-shrink:0;margin-top:2px}
+    .mm-feature span{color:rgba(255,255,255,.75);font-size:.9rem;line-height:1.6}
+
+    /* ── FAQ ── */
+    .faq{padding:80px 0}
+    .faq-wrap{max-width:720px;margin:48px auto 0}
+    .faq-item{border:1px solid rgba(16,213,150,.15);border-radius:14px;margin-bottom:12px;overflow:hidden;transition:border-color .3s}
+    .faq-item:hover{border-color:rgba(16,213,150,.4)}
+    .faq-q{padding:18px 20px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:.92rem;color:#fff;user-select:none}
+    .faq-q i{color:var(--green);transition:transform .3s;font-size:.85em}
+    .faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s}
+    .faq-a.open{max-height:200px;padding:0 20px 16px}
+    .faq-a p{color:rgba(255,255,255,.6);font-size:.88rem;line-height:1.75}
+
+    /* ── CTA ── */
+    .cta-section{padding:80px 24px;text-align:center;background:linear-gradient(135deg,rgba(16,213,150,.05),rgba(38,150,218,.05));border-top:1px solid rgba(16,213,150,.1);border-bottom:1px solid rgba(16,213,150,.1)}
+    .cta-section h2{font-size:clamp(24px,3.5vw,42px);font-weight:900;margin-bottom:12px}
+    .cta-section p{color:rgba(255,255,255,.55);font-size:.95rem;margin-bottom:28px}
+
+    /* ── Footer ── */
+    footer{background:#050a12;padding:56px 24px 28px;border-top:1px solid rgba(16,213,150,.1)}
+    .footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+    .footer-logo img{height:48px;border-radius:0 12px 0;border:2px solid rgba(16,213,150,.35);margin-bottom:16px}
+    .footer-logo p{color:rgba(255,255,255,.45);font-size:.85rem;line-height:1.7}
+    .footer-social{display:flex;gap:8px;margin-top:16px}
+    .social-btn{width:34px;height:34px;background:rgba(16,213,150,.1);border:1px solid rgba(16,213,150,.2);border-radius:8px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.6);text-decoration:none;font-size:.82rem;transition:all .2s}
+    .social-btn:hover{background:var(--green);color:#fff;border-color:var(--green)}
+    .footer-col h4{color:#fff;font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:16px}
+    .footer-col ul{list-style:none}
+    .footer-col ul li{margin-bottom:9px}
+    .footer-col ul li a{color:rgba(255,255,255,.45);text-decoration:none;font-size:.85rem;transition:color .2s;display:flex;align-items:center;gap:6px}
+    .footer-col ul li a i{font-size:.7em;color:var(--green)}
+    .footer-col ul li a:hover{color:var(--green)}
+    .footer-bottom{max-width:1200px;margin:32px auto 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.06);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+    .footer-bottom p{color:rgba(255,255,255,.3);font-size:.8rem}
+    .footer-bottom a{color:rgba(16,213,150,.6);text-decoration:none;font-size:.8rem}
+
+    /* ── WhatsApp btn ── */
+    .wa-btn{position:fixed;bottom:28px;right:28px;z-index:999;background:#25D366;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 6px 20px rgba(37,211,102,.5);animation:waPulse 2s ease infinite;transition:transform .3s}
+    .wa-btn:hover{transform:scale(1.1)}
+    @keyframes waPulse{0%,100%{box-shadow:0 6px 20px rgba(37,211,102,.5)}50%{box-shadow:0 6px 32px rgba(37,211,102,.8),0 0 0 8px rgba(37,211,102,.1)}}
+
+    /* ── Responsive ── */
+    @media(max-width:1024px){.svc-grid{grid-template-columns:repeat(2,1fr)}.benefits-grid{grid-template-columns:repeat(2,1fr)}.footer-inner{grid-template-columns:1fr 1fr}}
+    @media(max-width:768px){.hero-inner{grid-template-columns:1fr;gap:32px;padding-top:32px}.mm-grid{grid-template-columns:1fr}.hiw-grid{grid-template-columns:1fr}.nav-links{display:none}.hamburger{display:flex}.footer-inner{grid-template-columns:1fr}.hero-title{font-size:2rem}}
+
+    /* ── PWA Install banner ── */
+    #bk-pwa{display:none;position:fixed;top:68px;left:0;right:0;z-index:99998;
+      background:linear-gradient(135deg,#002a14,#002244);
+      border-bottom:2px solid rgba(16,213,150,.5);
+      padding:16px 20px 22px;box-shadow:0 8px 32px rgba(0,0,0,.6);
+      animation:pwaDown .4s cubic-bezier(.175,.885,.32,1.1);}
+    @keyframes pwaDown{from{transform:translateY(-100%)}to{transform:translateY(0)}}
+    #bk-pwa .pwa-inner{max-width:700px;margin:0 auto;display:flex;align-items:center;gap:14px;}
+    #bk-pwa img{width:48px;height:48px;border-radius:12px;flex-shrink:0;border:1px solid rgba(16,213,150,.4);}
+    #bk-pwa .pwa-text{flex:1;min-width:0;}
+    #bk-pwa .pwa-title{font-weight:800;font-size:15px;color:#fff;line-height:1.3;}
+    #bk-pwa .pwa-sub{font-size:12px;color:rgba(255,255,255,.7);margin-top:3px;}
+    #bk-pwa .pwa-btns{display:flex;gap:8px;flex-shrink:0;}
+    #bk-pwa .pwa-yes{background:linear-gradient(135deg,#10d596,#059669);color:#fff;
+      border:none;border-radius:8px;padding:9px 18px;font-weight:800;font-size:13px;
+      cursor:pointer;white-space:nowrap;box-shadow:0 4px 14px rgba(16,213,150,.4);}
+    #bk-pwa .pwa-yes:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(16,213,150,.6);}
+    #bk-pwa .pwa-no{background:rgba(255,255,255,.08);color:rgba(255,255,255,.8);
+      border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:9px 11px;
+      font-size:18px;cursor:pointer;line-height:1;transition:all .2s;}
+    #bk-pwa .pwa-no:hover{background:rgba(255,255,255,.15);}
+    #bk-pwa-ios{display:none;position:fixed;top:68px;left:0;right:0;z-index:99998;
+      background:linear-gradient(135deg,#003d1f,#003366);
+      border-bottom:1px solid rgba(16,213,150,.4);
+      padding:16px 20px 24px;text-align:center;
+      box-shadow:0 8px 24px rgba(0,0,0,.5);
+      animation:pwaDown .4s cubic-bezier(.175,.885,.32,1.1);}
+    #bk-pwa-ios .ios-close{position:absolute;top:10px;right:14px;background:transparent;
+      color:rgba(255,255,255,.6);border:none;font-size:22px;cursor:pointer;}
+    #bk-pwa-ios .ios-title{font-weight:800;font-size:15px;color:#fff;margin-bottom:8px;}
+    #bk-pwa-ios .ios-body{font-size:13px;color:rgba(255,255,255,.8);line-height:1.8;}
+    #bk-pwa-ios kbd{background:rgba(255,255,255,.15);padding:2px 8px;border-radius:5px;font-family:inherit;color:#fff;}
+    /* Install btn in nav */
+    .btn-install{background:rgba(16,213,150,.12);color:var(--green)!important;
+      border:1.5px solid rgba(16,213,150,.4);padding:8px 16px!important;
+      border-radius:10px;font-weight:700;font-size:.85rem;cursor:pointer;
+      display:inline-flex;align-items:center;gap:6px;text-decoration:none;
+      transition:all .3s;}
+    .btn-install:hover,.btn-install:focus{background:rgba(16,213,150,.22);
+      border-color:var(--green);box-shadow:0 0 16px rgba(16,213,150,.3);}
+    .btn-install::after{display:none!important;}
+  </style>
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#003366">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Bikyensub">
+<link rel="apple-touch-icon" href="images/icons/icon-192x192.png">
+</head>
+<body>
+
+<!-- Preloader -->
+<div id="preloader"><div class="pre-ring"></div></div>
+
+<!-- WhatsApp Btn -->
+<a href="https://wa.me/2349119353208" class="wa-btn" target="_blank" rel="noopener">
+  <i class="fab fa-whatsapp" style="color:#fff;font-size:1.5rem"></i>
+</a>
+
+<!-- ══ NAVBAR ══ -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="assets/images/stanlogo.jpg" alt="Bikyensub" onerror="this.outerHTML='<span style=&quot;color:var(--green);font-size:1.2rem;font-weight:900&quot;>Bikyensub</span>'"/>
+    </a>
+    <div class="nav-links">
+      <a href="#home" class="nav-link"><i class="fa fa-home"></i>Home</a>
+      <a href="#services" class="nav-link"><i class="fa fa-th-large"></i>Services</a>
+      <a href="#how-it-works" class="nav-link"><i class="fa fa-list-ol"></i>How It Works</a>
+      <a href="reseller.html" class="nav-link"><i class="fa fa-store"></i>Reseller</a>
+      <a href="contact-us.html" class="nav-link"><i class="fa fa-headset"></i>Contact</a>
+      <a href="https://bikyensub.com.ng/easyfinder/dashboard/login" class="nav-link btn-nav"><i class="fa fa-user-circle"></i>My Account</a>
+      <button class="btn-install" id="navInstall"><i class="fa fa-download"></i>Install App</button>
+    </div>
+    <button class="hamburger" onclick="document.getElementById('mobileMenu').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home" class="nav-link"><i class="fa fa-home"></i> Home</a>
+    <a href="#services" class="nav-link"><i class="fa fa-th-large"></i> Services</a>
+    <a href="reseller.html" class="nav-link"><i class="fa fa-store"></i> Reseller</a>
+    <a href="contact-us.html" class="nav-link"><i class="fa fa-headset"></i> Contact</a>
+    <a href="https://bikyensub.com.ng/easyfinder/dashboard/login" class="nav-link btn-nav" style="margin-top:8px;justify-content:center"><i class="fa fa-user-circle"></i> My Account</a>
+    <button class="btn-install" id="navInstallMob" style="margin-top:6px;width:100%;justify-content:center;"><i class="fa fa-download"></i> Install App</button>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="hero-inner">
+    <!-- Left -->
+    <div>
+      <div class="tag" style="margin-bottom:20px">🇳🇬 Nigeria's #1 VTU Platform</div>
+      <h1 class="hero-title">
+        Buy Cheap Data &<br><span class="g-text">Pay Bills Smarter</span>
+      </h1>
+      <p class="hero-sub">Airtime, Data, Cable TV (DSTV, GOTV, Startimes), Electricity, Exam Pins &amp; Bulk SMS — all automated, all instant, all at the best rates in Nigeria.</p>
+      <div class="hero-btns">
+        <a href="https://play.google.com/store/apps/details?id=ng.com.adildatah" class="btn-primary"><i class="fa fa-rocket"></i> Download ADILDATA</a>
+        <a href="https://bikyensub.com.ng/easyfinder/dashboard/login" class="btn-outline"><i class="fa fa-sign-in-alt"></i> Login</a>
+        <button class="btn-outline" id="heroInstall" style="border-color:rgba(16,213,150,.55);color:var(--green);"><i class="fa fa-mobile-alt"></i> Install App</button>
+      </div>
+      <div class="hero-counters">
+        <div class="hero-counter">
+          <span class="h-num">155K+</span>
+          <div class="h-lbl">Clients</div>
+        </div>
+        <div class="hero-counter">
+          <span class="h-num">₦3.75B</span>
+          <div class="h-lbl">Transacted</div>
+        </div>
+        <div class="hero-counter">
+          <span class="h-num">99.9%</span>
+          <div class="h-lbl">Uptime</div>
+        </div>
+        <div class="hero-counter">
+          <span class="h-num">24/7</span>
+          <div class="h-lbl">Automated</div>
+        </div>
+      </div>
+    </div>
+    <!-- Right — sliding hero images -->
+    <div class="hero-img-wrap">
+      <div id="slide1" style="position:relative">
+        <img src="home/img/slider.png" alt="Bikyensub VTU" onerror="this.style.display='none'"/>
+        <div class="slide-label"><p id="slide-label">🔥 Cheapest Data in Nigeria</p><span>MTN SME 1GB from just ₦285</span></div>
+      </div>
+      <div id="slide2" class="hero-slide" style="opacity:0;position:absolute;inset:0">
+        <img src="home/img/slider-img.png" alt="Buy Data" style="width:100%;display:block;max-height:380px;object-fit:cover" onerror="this.style.display='none'"/>
+        <div class="slide-label"><p>💡 No Hidden Charges</p><span>What you see is what you pay</span></div>
+      </div>
+      <div id="slide3" class="hero-slide" style="opacity:0;position:absolute;inset:0">
+        <img src="home/img/project-img.png" alt="Pay Bills" style="width:100%;display:block;max-height:380px;object-fit:cover" onerror="this.style.display='none'"/>
+        <div class="slide-label"><p>💰 Earn as a Reseller</p><span>Up to 5% commission on every sale</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TICKER ══ -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item"><i class="fa fa-wifi"></i> MTN 1GB — ₦285</span>
+    <span class="ticker-item"><i class="fa fa-wifi"></i> Airtel 2GB — ₦510</span>
+    <span class="ticker-item"><i class="fa fa-wifi"></i> GLO 3GB — ₦680</span>
+    <span class="ticker-item"><i class="fa fa-wifi"></i> 9Mobile 1GB — ₦295</span>
+    <span class="ticker-item"><i class="fa fa-mobile-alt"></i> Airtime — Up to 5% off</span>
+    <span class="ticker-item"><i class="fa fa-tv"></i> DSTV Compact — ₦9,000</span>
+    <span class="ticker-item"><i class="fa fa-tv"></i> GOTV Jolli — ₦3,300</span>
+    <span class="ticker-item"><i class="fa fa-bolt"></i> Electricity — All DISCOs</span>
+    <span class="ticker-item"><i class="fa fa-graduation-cap"></i> WAEC ePIN — Fast delivery</span>
+    <span class="ticker-item"><i class="fa fa-comment-dots"></i> BulkSMS — DND Routes</span>
+    <!-- Duplicate for seamless loop -->
+    <span class="ticker-item"><i class="fa fa-wifi"></i> MTN 1GB — ₦285</span>
+    <span class="ticker-item"><i class="fa fa-wifi"></i> Airtel 2GB — ₦510</span>
+    <span class="ticker-item"><i class="fa fa-wifi"></i> GLO 3GB — ₦680</span>
+    <span class="ticker-item"><i class="fa fa-wifi"></i> 9Mobile 1GB — ₦295</span>
+    <span class="ticker-item"><i class="fa fa-mobile-alt"></i> Airtime — Up to 5% off</span>
+    <span class="ticker-item"><i class="fa fa-tv"></i> DSTV Compact — ₦9,000</span>
+    <span class="ticker-item"><i class="fa fa-tv"></i> GOTV Jolli — ₦3,300</span>
+    <span class="ticker-item"><i class="fa fa-bolt"></i> Electricity — All DISCOs</span>
+    <span class="ticker-item"><i class="fa fa-graduation-cap"></i> WAEC ePIN — Fast delivery</span>
+    <span class="ticker-item"><i class="fa fa-comment-dots"></i> BulkSMS — DND Routes</span>
+  </div>
+</div>
+
+<!-- ══ SERVICES ══ -->
+<section class="services" id="services">
+  <div class="sec-wrap">
+    <div class="sec-head">
+      <div class="tag" style="margin-bottom:16px">Everything Digital</div>
+      <h2>Our Services, <span class="g-text">One Platform</span></h2>
+      <p>All your digital payment needs in one place — fast, cheap, and always available.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card glass" style="border-radius:18px">
+        <div class="svc-icon green"><i class="fa fa-wifi"></i></div>
+        <h3>Data Bundle</h3>
+        <p>MTN, Airtel, GLO &amp; 9mobile at lowest prices in Nigeria.</p>
+        <span class="price-chip">From ₦285/1GB</span>
+      </div>
+      <div class="svc-card glass">
+        <div class="svc-icon blue"><i class="fa fa-mobile-alt"></i></div>
+        <h3>Airtime Topup</h3>
+        <p>Buy airtime for any network instantly. Up to 5% discount.</p>
+        <span class="price-chip">5% Discount</span>
+      </div>
+      <div class="svc-card glass">
+        <div class="svc-icon purple"><i class="fa fa-tv"></i></div>
+        <h3>Cable TV</h3>
+        <p>DSTV, GOTV &amp; Startimes subscriptions at a discounted rate.</p>
+        <span class="price-chip">Earn Commission</span>
+      </div>
+      <div class="svc-card glass">
+        <div class="svc-icon orange"><i class="fa fa-bolt"></i></div>
+        <h3>Electricity</h3>
+        <p>PHED, PHCN, AEDC, Ikeja, Eko and all DISCOs. Instant token.</p>
+        <span class="price-chip">All DISCOs</span>
+      </div>
+      <div class="svc-card glass">
+        <div class="svc-icon green"><i class="fa fa-graduation-cap"></i></div>
+        <h3>Exam Pins</h3>
+        <p>WAEC, NECO, NABTEB result checker PINs. Always in stock.</p>
+        <span class="price-chip">Always Available</span>
+      </div>
+      <div class="svc-card glass">
+        <div class="svc-icon blue"><i class="fa fa-comment-dots"></i></div>
+        <h3>Bulk SMS</h3>
+        <p>Send SMS to DND numbers across Nigeria. Instant delivery.</p>
+        <span class="price-chip">DND Routes</span>
+      </div>
+      <div class="svc-card glass">
+        <div class="svc-icon purple"><i class="fa fa-globe"></i></div>
+        <h3>Data Reselling</h3>
+        <p>Become a cheap data reseller and earn daily commissions.</p>
+        <span class="price-chip">Start Earning</span>
+      </div>
+      <div class="svc-card glass">
+        <div class="svc-icon orange"><i class="fa fa-code"></i></div>
+        <h3>Developer API</h3>
+        <p>Integrate all VTU services into your website or mobile app.</p>
+        <span class="price-chip">Full Docs</span>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:36px">
+      <a href="https://bikyensub.com.ng/easyfinder/dashboard/login" class="btn-primary"><i class="fa fa-sign-in-alt"></i> Login to Access All Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ HOW IT WORKS ══ -->
+<section class="hiw" id="how-it-works">
+  <div class="sec-wrap">
+    <div class="sec-head">
+      <div class="tag" style="margin-bottom:16px">Simple Process</div>
+      <h2>How <span class="g-text">Bikyensub</span> Works</h2>
+      <p>Three steps and you're transacting. No stress, no long forms.</p>
+    </div>
+    <div class="hiw-grid">
+      <div class="hiw-card glass">
+        <div class="hiw-icon"><i class="fa fa-user-plus"></i></div>
+        <div class="step-num">01</div>
+        <h3>Create Free Account</h3>
+        <p>Create your account in the ADILDATA mobile app. No monthly fees, no setup cost. Your account is free forever.</p>
+      </div>
+      <div class="hiw-card glass">
+        <div class="hiw-icon"><i class="fa fa-wallet"></i></div>
+        <div class="step-num">02</div>
+        <h3>Fund Your Wallet</h3>
+        <p>Add money via bank transfer or card. Your wallet is credited instantly and securely.</p>
+      </div>
+      <div class="hiw-card glass">
+        <div class="hiw-icon"><i class="fa fa-bolt"></i></div>
+        <div class="step-num">03</div>
+        <h3>Buy &amp; Earn Instantly</h3>
+        <p>Select any service, enter recipient details, pay from wallet. Delivered in seconds.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MAKE MONEY ══ -->
+<section class="makemoney" id="resellers">
+  <div class="sec-wrap">
+    <div class="mm-grid">
+      <div class="mm-img">
+        <img src="home/img/project-img.png" alt="Make Money with Bikyensub" onerror="this.style.display='none'"/>
+      </div>
+      <div class="mm-content">
+        <div class="tag" style="margin-bottom:20px"><i class="fa fa-coins"></i> Reseller Program</div>
+        <h2>Make Money Daily with <span class="g-text">Data Reselling</span></h2>
+        <p>Start your own VTU business with little capital. Sell data, airtime, and pay bills for your customers while keeping the difference.</p>
+        <div class="mm-feature"><div class="mm-dot"><i class="fa fa-check"></i></div><span>Buy WAEC scratch card and resell for up to ₦1,000 profit per sale</span></div>
+        <div class="mm-feature"><div class="mm-dot"><i class="fa fa-check"></i></div><span>Charge clients ₦100 extra on every electricity/cable bill payment</span></div>
+        <div class="mm-feature"><div class="mm-dot"><i class="fa fa-check"></i></div><span>Start your own MTN SME website like Clubkonnect, Mobilenig</span></div>
+        <div class="mm-feature"><div class="mm-dot"><i class="fa fa-check"></i></div><span>Full automated delivery — we handle the backend, you make money</span></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
+          <a href="https://play.google.com/store/apps/details?id=ng.com.adildatah" class="btn-primary"><i class="fa fa-rocket"></i> Get the app</a>
+          <a href="reseller.html" class="btn-outline"><i class="fa fa-store"></i> Reseller Plans</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BENEFITS ══ -->
+<section class="benefits">
+  <div class="sec-wrap">
+    <div class="sec-head">
+      <div class="tag" style="margin-bottom:16px">Why 155K+ Users Choose Us</div>
+      <h2>Real Benefits, <span class="g-text">Real Savings</span></h2>
+      <p>We built Bikyensub specifically for Nigerian VTU resellers and everyday users who deserve better rates.</p>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card glass">
+        <div class="svc-icon green" style="margin:0"><i class="fa fa-wallet"></i></div>
+        <h3><i class="fa fa-check-circle"></i> Cheapest Rates</h3>
+        <p>Our data and airtime rates are consistently the cheapest you'll find across any VTU platform in Nigeria.</p>
+      </div>
+      <div class="benefit-card glass">
+        <div class="svc-icon blue" style="margin:0"><i class="fa fa-robot"></i></div>
+        <h3><i class="fa fa-check-circle"></i> 100% Automated</h3>
+        <p>All products — data, DSTV, electricity, exam pins — are fully automated. No manual processing, no delays.</p>
+      </div>
+      <div class="benefit-card glass">
+        <div class="svc-icon purple" style="margin:0"><i class="fa fa-headset"></i></div>
+        <h3><i class="fa fa-check-circle"></i> Fast Support</h3>
+        <p>WhatsApp support team available all day. Failed transactions reversed automatically within minutes.</p>
+      </div>
+      <div class="benefit-card glass">
+        <div class="svc-icon orange" style="margin:0"><i class="fa fa-server"></i></div>
+        <h3><i class="fa fa-check-circle"></i> 99.9% Uptime</h3>
+        <p>Our servers never sleep. Buy data at midnight, 3am, or any time — we're always available for you.</p>
+      </div>
+      <div class="benefit-card glass">
+        <div class="svc-icon green" style="margin:0"><i class="fa fa-chart-bar"></i></div>
+        <h3><i class="fa fa-check-circle"></i> Track Every Sale</h3>
+        <p>Full transaction history. Know exactly how much you made, what sold most, and where to focus.</p>
+      </div>
+      <div class="benefit-card glass">
+        <div class="svc-icon blue" style="margin:0"><i class="fa fa-shield-halved"></i></div>
+        <h3><i class="fa fa-check-circle"></i> Secure &amp; Trusted</h3>
+        <p>SSL secured, encrypted transactions. 155,000+ Nigerians trust us with their daily VTU needs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FAQ ══ -->
+<section class="faq">
+  <div class="sec-wrap">
+    <div class="sec-head">
+      <div class="tag" style="margin-bottom:16px">Got Questions?</div>
+      <h2>Frequently Asked <span class="g-text">Questions</span></h2>
+    </div>
+    <div class="faq-wrap">
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">How do I fund my Bikyensub wallet? <i class="fa fa-chevron-down"></i></div><div class="faq-a"><p>Login to your dashboard, click "Fund Wallet" and transfer via bank or card. Your wallet is credited automatically within seconds.</p></div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What networks do you support? <i class="fa fa-chevron-down"></i></div><div class="faq-a"><p>We support MTN, Airtel, GLO, and 9mobile for airtime and data. Cable TV: DSTV, GOTV, Startimes. All Nigerian electricity DISCOs are also supported.</p></div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What happens if my transaction fails? <i class="fa fa-chevron-down"></i></div><div class="faq-a"><p>Failed transactions are automatically reversed to your wallet within 1–5 minutes. If not reversed, contact us on WhatsApp with your transaction reference.</p></div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">How do I become a reseller on Bikyensub? <i class="fa fa-chevron-down"></i></div><div class="faq-a"><p>Create a free account in the ADILDATA app, fund your wallet, then contact us on WhatsApp to upgrade to a reseller/aggregator account. You'll get your own VTU website.</p></div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Is Bikyensub safe to use? <i class="fa fa-chevron-down"></i></div><div class="faq-a"><p>Yes. All transactions are SSL encrypted and processed through secure gateways. We've served 155,000+ users since launch with zero data breach incidents.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA ══ -->
+<section class="cta-section">
+  <div class="tag" style="margin-bottom:16px"><i class="fa fa-star"></i> Join 155K+ Nigerians</div>
+  <h2>Ready to <span class="g-text">Start Saving?</span></h2>
+  <p>Create your free account in under 2 minutes. No setup fee, no monthly charge.</p>
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+    <a href="https://play.google.com/store/apps/details?id=ng.com.adildatah" class="btn-primary"><i class="fa fa-user-plus"></i> Download ADILDATA</a>
+    <a href="contact-us.html" class="btn-outline"><i class="fa fa-headset"></i> Contact Support</a>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <img src="assets/images/stanlogo.jpg" alt="Bikyensub" onerror="this.outerHTML='<span style=&quot;color:var(--green);font-size:1.3rem;font-weight:900&quot;>Bikyensub</span>'"/>
+      <p>Nigeria's topmost VTU enterprise solution. Buy cheap data, airtime, pay bills and earn daily commissions.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+        <a href="https://wa.me/2349119353208" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+        <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html"><i class="fa fa-chevron-right"></i>Home</a></li>
+        <li><a href="#services"><i class="fa fa-chevron-right"></i>Services</a></li>
+        <li><a href="reseller.html"><i class="fa fa-chevron-right"></i>Reseller</a></li>
+        <li><a href="contact-us.html"><i class="fa fa-chevron-right"></i>Contact Us</a></li>
+        <li><a href="policy.html"><i class="fa fa-chevron-right"></i>Privacy Policy</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Our Services</h4>
+      <ul>
+        <li><a href="#"><i class="fa fa-chevron-right"></i>Data Bundle</a></li>
+        <li><a href="#"><i class="fa fa-chevron-right"></i>Airtime</a></li>
+        <li><a href="#"><i class="fa fa-chevron-right"></i>Cable TV</a></li>
+        <li><a href="#"><i class="fa fa-chevron-right"></i>Electricity</a></li>
+        <li><a href="#"><i class="fa fa-chevron-right"></i>Exam Pins</a></li>
+        <li><a href="#"><i class="fa fa-chevron-right"></i>Bulk SMS</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:support@bikyensub.com.ng"><i class="fa fa-envelope"></i>support@bikyensub.com.ng</a></li>
+        <li><a href="https://wa.me/2349119353208"><i class="fab fa-whatsapp"></i>WhatsApp Support</a></li>
+        <li><a href="tel:09119353208"><i class="fa fa-phone"></i>09119353208</a></li>
+        <li><a href="https://bikyensub.com.ng/easyfinder/dashboard/login"><i class="fa fa-sign-in-alt"></i>Login</a></li>
+        <li><a href="https://play.google.com/store/apps/details?id=ng.com.adildatah"><i class="fa fa-user-plus"></i>Download the app</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 <span style="color:var(--green)">Bikyensub</span> &mdash; Intellisense Vivid Technologies. All Rights Reserved.</p>
+    <a href="policy.html">Privacy Policy</a>
+  </div>
+</footer>
+
+<script>
+// Preloader — dismiss on load OR after 3 s max, whichever comes first
+function dismissPreloader(){var e=document.getElementById('preloader');if(e&&!e.classList.contains('done'))e.classList.add('done');}
+var _preloaderTimer=setTimeout(dismissPreloader,3000);
+window.addEventListener('load',function(){clearTimeout(_preloaderTimer);setTimeout(dismissPreloader,400);});
+
+// Hero image slider
+let slides=['slide1','slide2','slide3'],labels=['🔥 Cheapest Data in Nigeria — MTN SME 1GB ₦285','💡 No Hidden Charges — What you see is what you pay','💰 Earn as a Reseller — Up to 5% commission per sale'],cur=0;
+function nextSlide(){
+  let prev=slides[cur];cur=(cur+1)%slides.length;let next=slides[cur];
+  document.getElementById(prev).style.opacity='0';document.getElementById(prev).style.position='absolute';document.getElementById(prev).style.inset='0';
+  document.getElementById(next).style.opacity='1';document.getElementById(next).style.position='relative';
+  document.getElementById('slide-label').textContent=labels[cur];
+}
+setInterval(nextSlide,4000);
+
+// FAQ toggle
+function toggleFaq(el){
+  let ans=el.nextElementSibling,icon=el.querySelector('i');
+  let open=ans.classList.contains('open');
+  document.querySelectorAll('.faq-a.open').forEach(a=>{a.classList.remove('open');a.previousElementSibling.querySelector('i').style.transform='rotate(0deg)'});
+  if(!open){ans.classList.add('open');icon.style.transform='rotate(180deg)'}
+}
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();let t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})})});
+</script>
+
+<!-- ══ PWA Install Banner ══ -->
+<div id="bk-pwa">
+  <button class="pwa-no" id="pwaDismiss" style="position:absolute;top:10px;right:14px;z-index:2">&times;</button>
+  <div class="pwa-inner" style="flex-direction:column;align-items:flex-start;gap:10px;max-width:740px;margin:0 auto;">
+    <div style="display:flex;align-items:center;gap:12px;width:100%;">
+      <img src="images/icons/icon-96x96.png" alt="Bikyensub" style="width:52px;height:52px;border-radius:14px;flex-shrink:0;border:1.5px solid rgba(16,213,150,.5);">
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--green);letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px;">🇳🇬 Nigeria&rsquo;s #1 VTU Platform</div>
+        <div class="pwa-title" style="font-size:17px;">Welcome to Bikyensub!</div>
+      </div>
+    </div>
+    <div class="pwa-sub" style="font-size:13px;line-height:1.65;color:rgba(255,255,255,.8);">
+      Buy <strong style="color:#fff;">Cheap Data</strong>, top up <strong style="color:#fff;">Airtime</strong>, pay <strong style="color:#fff;">DSTV &amp; GOTV</strong>, settle your <strong style="color:#fff;">Electricity</strong> bills, get <strong style="color:#fff;">Exam Pins</strong> &amp; send <strong style="color:#fff;">Bulk SMS</strong> — all instant, all automated, at the best rates in Nigeria.
+    </div>
+    <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:2px;">
+      <span style="background:rgba(16,213,150,.12);border:1px solid rgba(16,213,150,.3);color:var(--green);padding:3px 10px;border-radius:50px;font-size:11px;font-weight:700;">📶 Data</span>
+      <span style="background:rgba(16,213,150,.12);border:1px solid rgba(16,213,150,.3);color:var(--green);padding:3px 10px;border-radius:50px;font-size:11px;font-weight:700;">📱 Airtime</span>
+      <span style="background:rgba(38,150,218,.12);border:1px solid rgba(38,150,218,.3);color:#2696da;padding:3px 10px;border-radius:50px;font-size:11px;font-weight:700;">📺 Cable TV</span>
+      <span style="background:rgba(38,150,218,.12);border:1px solid rgba(38,150,218,.3);color:#2696da;padding:3px 10px;border-radius:50px;font-size:11px;font-weight:700;">⚡ Electricity</span>
+      <span style="background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.3);color:#a78bfa;padding:3px 10px;border-radius:50px;font-size:11px;font-weight:700;">📝 Exam Pins</span>
+      <span style="background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.3);color:#a78bfa;padding:3px 10px;border-radius:50px;font-size:11px;font-weight:700;">💬 Bulk SMS</span>
+    </div>
+    <button class="pwa-yes" id="pwaInstall" style="width:100%;padding:12px;font-size:14px;border-radius:10px;margin-top:4px;">
+      📲 Install Bikyensub App — Free
+    </button>
+  </div>
+</div>
+
+<!-- iOS Install Banner -->
+<div id="bk-pwa-ios">
+  <button class="ios-close" id="iosClose">&times;</button>
+  <div style="display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:10px;">
+    <img src="images/icons/icon-72x72.png" alt="" style="width:40px;height:40px;border-radius:10px;border:1px solid rgba(16,213,150,.4);">
+    <div>
+      <div style="font-size:10px;color:var(--green);font-weight:700;text-transform:uppercase;letter-spacing:.07em;">🇳🇬 Nigeria&rsquo;s #1 VTU Platform</div>
+      <div class="ios-title" style="margin-bottom:0;font-size:16px;">Welcome to Bikyensub!</div>
+    </div>
+  </div>
+  <div class="ios-body" style="margin-bottom:10px;">
+    Buy Data, Airtime, Pay DSTV, Electricity &amp; more — all instant.<br>
+    Install our app for 24/7 fast access.
+  </div>
+  <div class="ios-body">
+    Tap <kbd>&#x2B06; Share</kbd> &nbsp;&rarr;&nbsp; <kbd>Add to Home Screen</kbd>
+  </div>
+</div>
+
+<script>
+(function(){
+  var DKEY='bkPwaDismissed', DHRS=24, deferred=null;
+
+  function isIOS(){ return /iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream; }
+  function isStandalone(){
+    return navigator.standalone===true||window.matchMedia('(display-mode:standalone)').matches;
+  }
+  function wasDismissed(){
+    var t=parseInt(localStorage.getItem(DKEY)||'0',10);
+    return t && (Date.now()-t)/36e5<DHRS;
+  }
+  function markDismissed(){ localStorage.setItem(DKEY,Date.now()); }
+  function showBanner(id){ var el=document.getElementById(id); if(el){el.style.display='block';document.body.classList.add('pwa-open');} }
+  function hideBanner(id){ var el=document.getElementById(id); if(el){el.style.display='none';document.body.classList.remove('pwa-open');} }
+
+  /* Service Worker */
+  if('serviceWorker' in navigator){
+    window.addEventListener('load',function(){
+      navigator.serviceWorker.register('sw.js',{scope:'/'})
+        .then(function(r){console.log('[Bikyensub PWA] SW scope:',r.scope);})
+        .catch(function(e){console.warn('[Bikyensub PWA] SW error:',e);});
+    });
+  }
+
+  if(isStandalone()) return;
+
+  /* iOS */
+  if(isIOS()){
+    if(!wasDismissed()) showBanner('bk-pwa-ios');
+    var ic=document.getElementById('iosClose');
+    if(ic) ic.addEventListener('click',function(){ hideBanner('bk-pwa-ios'); markDismissed(); });
+    return;
+  }
+
+  /* Chrome/Edge/Desktop */
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault(); deferred=e;
+    if(!wasDismissed()) showBanner('bk-pwa');
+  });
+
+  /* Fallback: show after 3 s on any browser */
+  window.addEventListener('load',function(){
+    setTimeout(function(){
+      var b=document.getElementById('bk-pwa');
+      if(b&&b.style.display!=='block'&&!isStandalone()&&!wasDismissed()){
+        document.getElementById('pwaInstall').textContent='Add to Home Screen';
+        showBanner('bk-pwa');
+      }
+    },3000);
+  });
+
+  function doInstall(){
+    if(deferred){
+      deferred.prompt();
+      deferred.userChoice.then(function(c){
+        if(c.outcome==='accepted') hideBanner('bk-pwa');
+        deferred=null;
+      });
+    } else {
+      alert('To install:\n\nAndroid: tap ⋮ or ☰ in your browser → “Add to Home Screen” or “Install app”.\nDesktop: click the install icon (⤓) in your browser address bar.');
+    }
+  }
+
+  /* Wire all install buttons */
+  ['navInstall','navInstallMob','heroInstall','pwaInstall'].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el) el.addEventListener('click', doInstall);
+  });
+
+  var dis=document.getElementById('pwaDismiss');
+  if(dis) dis.addEventListener('click',function(){ hideBanner('bk-pwa'); markDismissed(); });
+
+  window.addEventListener('appinstalled',function(){ hideBanner('bk-pwa'); deferred=null; });
+}());
+</script>
+</body>
+</html>

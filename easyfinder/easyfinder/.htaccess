@@ -1,0 +1,16 @@
+RewriteEngine on
+# Block directory listing of inc/ but allow specific files (e.g. inc/index.php and inc/get-data-ajax.inc.php)
+RewriteRule ^inc/?$ - [F,L]
+RewriteCond %{REQUEST_URI} ^/easyfinder/inc/
+RewriteCond %{REQUEST_URI} !^/easyfinder/inc/index
+RewriteCond %{REQUEST_URI} !^/easyfinder/inc/get-data-ajax\.inc
+RewriteRule ^inc/.+\.(php|inc\.php)$ - [F,L]
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^(.*)$ $1.php [NC,L]
+#RewriteRule ^subscription/([0-9a-zA-Z_-]*)$ api.php?order_id=$1 [NC,L]
+RewriteRule ^dashboard/subscription/([0-9a-zA-Z_-]*)$ dashboard/tv-subscription.php?type=$1 [NC,L]
+RewriteRule ^dashboard/electricity/([0-9a-zA-Z_-]*)$ dashboard/electricity-bill.php?type=$1 [NC,L]
+RewriteRule ^dashboard/recharge/([0-9a-zA-Z_-]*)$ dashboard/topup.php?phone=$1 [NC,L]
+RewriteRule ^dashboard/exam-pin/([0-9a-zA-Z_-]*)$ dashboard/exam-pin.php?exam_type=$1 [NC,L]
+#RewriteRule .* index.php
