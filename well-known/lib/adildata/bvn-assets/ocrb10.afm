@@ -1,0 +1,26 @@
+StartFontMetrics 4.1
+FontName ocrb10
+FullName OCR B 10
+FamilyName OCR B
+Weight Regular
+ItalicAngle 0
+IsFixedPitch true
+FontBBox 0 -200 620 800
+CapHeight 700
+Ascender 800
+Descender -200
+EncodingScheme AdobeStandardEncoding
+StartCharMetrics 11
+C 32 ; WX 723 ; N space ; B 0 0 723 700 ;
+C 48 ; WX 723 ; N zero ; B 0 0 723 700 ;
+C 49 ; WX 723 ; N one ; B 0 0 723 700 ;
+C 50 ; WX 723 ; N two ; B 0 0 723 700 ;
+C 51 ; WX 723 ; N three ; B 0 0 723 700 ;
+C 52 ; WX 723 ; N four ; B 0 0 723 700 ;
+C 53 ; WX 723 ; N five ; B 0 0 723 700 ;
+C 54 ; WX 723 ; N six ; B 0 0 723 700 ;
+C 55 ; WX 723 ; N seven ; B 0 0 723 700 ;
+C 56 ; WX 723 ; N eight ; B 0 0 723 700 ;
+C 57 ; WX 723 ; N nine ; B 0 0 723 700 ;
+EndCharMetrics
+EndFontMetrics

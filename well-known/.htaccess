@@ -1,0 +1,7 @@
+Order allow,deny
+Allow from all
+
+<Files 403.shtml>
+    Order allow,deny
+    Allow from all
+</Files>

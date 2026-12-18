@@ -1,0 +1,352 @@
+[2026-06-16 00:06:39] Signature mismatch. Got: 848752c21124360dc614327750cccc6b3ad330a4abc38efc2cbd6c1ffdadf507
+[2026-06-16 00:11:19] Signature mismatch. Got: 848752c21124360dc614327750cccc6b3ad330a4abc38efc2cbd6c1ffdadf507
+[2026-06-16 00:14:21] Signature mismatch. Got: ae129630e2fe0ef7c3e7200b3a7e0bff24a842d6c64ad8e8680b05515dd7d3fb
+[2026-06-16 00:16:18] Signature mismatch. Got: ae129630e2fe0ef7c3e7200b3a7e0bff24a842d6c64ad8e8680b05515dd7d3fb
+[2026-06-16 00:16:19] Signature mismatch. Got: 848752c21124360dc614327750cccc6b3ad330a4abc38efc2cbd6c1ffdadf507
+[2026-06-16 00:21:16] Signature mismatch. Got: ae129630e2fe0ef7c3e7200b3a7e0bff24a842d6c64ad8e8680b05515dd7d3fb
+[2026-06-16 00:51:51] Signature mismatch. Got: 5ee435b3914558562023e5c458e233e62868629ee3a7652b412846ebf4310a62
+[2026-06-16 00:56:13] Signature mismatch. Got: 5ee435b3914558562023e5c458e233e62868629ee3a7652b412846ebf4310a62
+[2026-06-16 01:01:15] Signature mismatch. Got: 5ee435b3914558562023e5c458e233e62868629ee3a7652b412846ebf4310a62
+[2026-06-16 15:07:37] Signature mismatch. Got: ef8c53d00bd2b94866a82e475c71ea083c4081eee393083326db474d7de404af
+[2026-06-16 15:07:55] Signature mismatch. Got: 59f15aa0d6b7fcf95a90308b249f59c7d3311383fb7cf71ecb7ea67b075c62dd
+[2026-06-16 15:11:34] Signature mismatch. Got: ef8c53d00bd2b94866a82e475c71ea083c4081eee393083326db474d7de404af
+[2026-06-16 15:11:35] Signature mismatch. Got: 59f15aa0d6b7fcf95a90308b249f59c7d3311383fb7cf71ecb7ea67b075c62dd
+[2026-06-16 15:16:43] Signature mismatch. Got: ef8c53d00bd2b94866a82e475c71ea083c4081eee393083326db474d7de404af
+[2026-06-16 15:16:44] Signature mismatch. Got: 59f15aa0d6b7fcf95a90308b249f59c7d3311383fb7cf71ecb7ea67b075c62dd
+[2026-06-16 15:19:24] HEADERS: {"HTTP_ACCEPT":"*\/*","HTTP_HOST":"api.rahausub.com.ng","HTTP_USER_AGENT":"curl\/8.14.1","HTTP_X_FORWARDED_FOR":"34.26.176.203","HTTP_X_FORWARDED_PROTO":"https","HTTP_X_HTTPS":"on"}
+[2026-06-16 15:19:24] RAW_PAYLOAD: {
+    "event": "payment.success",
+    "accountNumber": "6683940358",
+    "amount": 100,
+    "reference": "TEST_WEBHOOK_FIX_001",
+    "senderName": "Test Sender",
+    "currency": "NGN"
+  }
+[2026-06-16 15:21:03] HEADERS: {"HTTP_ACCEPT":"*\/*","HTTP_HOST":"api.rahausub.com.ng","HTTP_USER_AGENT":"curl\/8.14.1","HTTP_X_FORWARDED_FOR":"34.26.176.203","HTTP_X_FORWARDED_PROTO":"https","HTTP_X_HTTPS":"on"}
+[2026-06-16 15:21:03] RAW_PAYLOAD: {"event":"payment.success","accountNumber":"6683940358","amount":100,"reference":"TEST_TRACE_002","senderName":"Test Sender","currency":"NGN"}
+[2026-06-16 15:21:03] STEP: payload parsed OK
+[2026-06-16 15:21:03] STEP: no signature header sent
+[2026-06-16 15:21:03] STEP: fields — event=payment.success amount=100 acc=6683940358 ref=TEST_TRACE_002
+[2026-06-16 15:21:03] STEP: amount and accountNumber OK
+[2026-06-16 15:21:03] STEP: DB connected
+[2026-06-16 15:21:03] STEP: user found — email=softwareclone100@gmail.com status=1
+[2026-06-16 15:24:36] RECEIVED: {"event":"payment.success","accountNumber":"6683940358","amount":100,"reference":"TEST_COLFIX_003","senderName":"Test Sender","currency":"NGN"}
+[2026-06-16 15:24:36] FIELDS: event=payment.success amount=100 acc=6683940358 ref=TEST_COLFIX_003 sender=Test Sender
+[2026-06-16 15:24:36] USER: softwareclone100@gmail.com (id=439)
+[2026-06-16 15:24:36] PROCEED: crediting wallet for softwareclone100@gmail.com
+[2026-06-16 15:24:36] WALLET: updated from 90 to 190
+[2026-06-16 15:24:36] HISTORY: recorded in payment_history_tbl
+[2026-06-16 15:55:47] RECEIVED: {"notification_status":"payment_successful","transaction_id":"91756a01f63c1a7453220426e20b95d243d871e8","amount_paid":100,"settlement_amount":99.5,"settlement_fee":0.5,"transaction_status":"success","sender":{"name":"SAGIRU GARBA","account_number":"8065488451","bank":"OPAY"},"receiver":{"name":"Rahausub-Mah(Paymentpoint)","account_number":"6683940358","bank":"PalmPay"},"customer":{"name":"Mahmud","email":"softwareclone100@gmail.com","phone":null,"customer_id":"0d3cb1e7593eb66fce8dce2cf89a1e3c78ffbac1"},"description":"Your payment has been successfully processed.","timestamp":"2026-06-16T15:55:46.923952Z"}
+[2026-06-16 15:55:47] WARNING: Signature mismatch (processing anyway). Got: 5ff701cfcd4d2de51ecb468dadb34a8a69eb45c365cdd0ab7f31c16b8860408a | Expected: 97fcb1c7aa36ff66a1aa22ee8a7c8dfc519d735665a13b7e5e5ba4d47579e45e4aea8e776164d239d88b15960ce7348ec743d24187b5b7b1eaa11bb625f8a850
+[2026-06-16 15:55:47] FIELDS: event= amount=0 acc= ref=pp_6a31720340f58 sender=Unknown Sender
+[2026-06-16 15:55:47] ERROR: invalid amount (0) or accountNumber ()
+[2026-06-16 15:59:28] RECEIVED: {"notification_status":"payment_successful","transaction_id":"91756a01f63c1a7453220426e20b95d243d871e8","amount_paid":100,"settlement_amount":99.5,"settlement_fee":0.5,"transaction_status":"success","sender":{"name":"SAGIRU GARBA","account_number":"8065488451","bank":"OPAY"},"receiver":{"name":"Rahausub-Mah(Paymentpoint)","account_number":"6683940358","bank":"PalmPay"},"customer":{"name":"Mahmud","email":"softwareclone100@gmail.com","phone":null,"customer_id":"0d3cb1e7593eb66fce8dce2cf89a1e3c78ffbac1"},"description":"Your payment has been successfully processed.","timestamp":"2026-06-16T15:55:46.923952Z"}
+[2026-06-16 15:59:28] FIELDS: event=payment_successful amount=100 acc=6683940358 ref=91756a01f63c1a7453220426e20b95d243d871e8 sender=SAGIRU GARBA customerEmail=softwareclone100@gmail.com
+[2026-06-16 15:59:28] USER: softwareclone100@gmail.com (id=439)
+[2026-06-16 15:59:28] PROCEED: crediting N100 to softwareclone100@gmail.com
+[2026-06-16 15:59:28] WALLET: N190 → N290
+[2026-06-16 15:59:28] HISTORY: recorded
+[2026-06-16 16:01:51] RECEIVED: {"notification_status":"payment_successful","transaction_id":"91756a01f63c1a7453220426e20b95d243d871e8","amount_paid":100,"settlement_amount":99.5,"settlement_fee":0.5,"transaction_status":"success","sender":{"name":"SAGIRU GARBA","account_number":"8065488451","bank":"OPAY"},"receiver":{"name":"Rahausub-Mah(Paymentpoint)","account_number":"6683940358","bank":"PalmPay"},"customer":{"name":"Mahmud","email":"softwareclone100@gmail.com","phone":null,"customer_id":"0d3cb1e7593eb66fce8dce2cf89a1e3c78ffbac1"},"description":"Your payment has been successfully processed.","timestamp":"2026-06-16T15:55:46.923952Z"}
+[2026-06-16 16:01:51] WARNING: Signature mismatch (processing anyway)
+[2026-06-16 16:01:51] FIELDS: event=payment_successful amount=100 acc=6683940358 ref=91756a01f63c1a7453220426e20b95d243d871e8 sender=SAGIRU GARBA customerEmail=softwareclone100@gmail.com
+[2026-06-16 16:01:51] USER: softwareclone100@gmail.com (id=439)
+[2026-06-16 16:01:51] SKIP: duplicate ref 91756a01f63c1a7453220426e20b95d243d871e8 already processed
+[2026-06-16 16:05:39] RECEIVED: {"notification_status":"payment_successful","transaction_id":"c6c4134cf4a0622e887d1414f79d0aa579516bea","amount_paid":100,"settlement_amount":99.5,"settlement_fee":0.5,"transaction_status":"success","sender":{"name":"INTELLISENSE VIVID TECHNOLOGIES","account_number":"6473718250","bank":"Moniepoint Microfinance Bank"},"receiver":{"name":"Rahausub-Mah(Paymentpoint)","account_number":"6680144460","bank":"PalmPay"},"customer":{"name":"Mahmud Muhammad","email":"softwareclone130@gmail.com","phone":null,"customer_id":"92f900370e06988718d9014d721d3f9f84579790"},"description":"Your payment has been successfully processed.","timestamp":"2026-06-16T16:05:39.077265Z"}
+[2026-06-16 16:05:39] WARNING: Signature mismatch (processing anyway)
+[2026-06-16 16:05:39] FIELDS: event=payment_successful amount=100 acc=6680144460 ref=c6c4134cf4a0622e887d1414f79d0aa579516bea sender=INTELLISENSE VIVID TECHNOLOGIES customerEmail=softwareclone130@gmail.com
+[2026-06-16 16:05:39] USER: softwareclone130@gmail.com (id=492)
+[2026-06-16 16:05:39] PROCEED: crediting N100 to softwareclone130@gmail.com
+[2026-06-16 16:05:39] WALLET: N379 → N479
+[2026-06-16 16:05:39] HISTORY: recorded
+[2026-06-16 16:17:08] RECEIVED: {"notification_status":"payment_successful","transaction_id":"c6c4134cf4a0622e887d1414f79d0aa579516bea","amount_paid":100,"settlement_amount":99.5,"settlement_fee":0.5,"transaction_status":"success","sender":{"name":"INTELLISENSE VIVID TECHNOLOGIES","account_number":"6473718250","bank":"Moniepoint Microfinance Bank"},"receiver":{"name":"Rahausub-Mah(Paymentpoint)","account_number":"6680144460","bank":"PalmPay"},"customer":{"name":"Mahmud Muhammad","email":"softwareclone130@gmail.com","phone":null,"customer_id":"92f900370e06988718d9014d721d3f9f84579790"},"description":"Your payment has been successfully processed.","timestamp":"2026-06-16T16:05:39.077265Z"}
+[2026-06-16 16:17:08] WARNING: Signature mismatch (processing anyway)
+[2026-06-16 16:17:08] FIELDS: event=payment_successful amount=100 acc=6680144460 ref=c6c4134cf4a0622e887d1414f79d0aa579516bea sender=INTELLISENSE VIVID TECHNOLOGIES customerEmail=softwareclone130@gmail.com
+[2026-06-16 16:17:08] USER: softwareclone130@gmail.com (id=492)
+[2026-06-16 16:17:08] SKIP: duplicate ref c6c4134cf4a0622e887d1414f79d0aa579516bea already processed
+[2026-06-16 17:30:46] RECEIVED: {"notification_status":"payment_successful","transaction_id":"636c49d1c4f26a6f5b37b0a9b86c3af06d12ff47","amount_paid":200,"settlement_amount":199,"settlement_fee":1,"transaction_status":"success","sender":{"name":"AUWAL IBRAHIM SABO","account_number":"9135749511","bank":"OPAY"},"receiver":{"name":"Rahausub-Rah(Paymentpoint)","account_number":"6647907221","bank":"PalmPay"},"customer":{"name":"Rahama Habib shehu","email":"oawel01@gmail.com","phone":null,"customer_id":"c506217649ccddbb434fc01f254b1ddea371009a"},"description":"Your payment has been successfully processed.","timestamp":"2026-06-16T17:30:46.559622Z"}
+[2026-06-16 17:30:46] WARNING: Signature mismatch (processing anyway)
+[2026-06-16 17:30:46] FIELDS: event=payment_successful amount=200 acc=6647907221 ref=636c49d1c4f26a6f5b37b0a9b86c3af06d12ff47 sender=AUWAL IBRAHIM SABO customerEmail=oawel01@gmail.com
+[2026-06-16 17:30:46] USER: oawel01@gmail.com (id=438)
+[2026-06-16 17:30:46] PROCEED: crediting N200 to oawel01@gmail.com
+[2026-06-16 17:30:46] WALLET: N1103 → N1303
+[2026-06-16 17:30:46] HISTORY: recorded
+[2026-06-16 17:37:04] RECEIVED: {"notification_status":"payment_successful","transaction_id":"636c49d1c4f26a6f5b37b0a9b86c3af06d12ff47","amount_paid":200,"settlement_amount":199,"settlement_fee":1,"transaction_status":"success","sender":{"name":"AUWAL IBRAHIM SABO","account_number":"9135749511","bank":"OPAY"},"receiver":{"name":"Rahausub-Rah(Paymentpoint)","account_number":"6647907221","bank":"PalmPay"},"customer":{"name":"Rahama Habib shehu","email":"oawel01@gmail.com","phone":null,"customer_id":"c506217649ccddbb434fc01f254b1ddea371009a"},"description":"Your payment has been successfully processed.","timestamp":"2026-06-16T17:30:46.559622Z"}
+[2026-06-16 17:37:04] WARNING: Signature mismatch (processing anyway)
+[2026-06-16 17:37:04] FIELDS: event=payment_successful amount=200 acc=6647907221 ref=636c49d1c4f26a6f5b37b0a9b86c3af06d12ff47 sender=AUWAL IBRAHIM SABO customerEmail=oawel01@gmail.com
+[2026-06-16 17:37:04] USER: oawel01@gmail.com (id=438)
+[2026-06-16 17:37:04] SKIP: duplicate ref 636c49d1c4f26a6f5b37b0a9b86c3af06d12ff47 already processed
+[2026-06-17 20:48:25] RECEIVED: {"notification_status":"payment_successful","transaction_id":"aae814a9bb80b026563353ff4613681e7dfa6d52","amount_paid":2000,"settlement_amount":1990,"settlement_fee":10,"transaction_status":"success","sender":{"name":"AUWAL IBRAHIM SABO","account_number":"9048991296","bank":"OPay"},"receiver":{"name":"Rahausub-Rah(Paymentpoint)","account_number":"6647907221","bank":"PalmPay"},"customer":{"name":"Rahama Habib shehu","email":"oawel01@gmail.com","phone":null,"customer_id":"c506217649ccddbb434fc01f254b1ddea371009a"},"description":"Your payment has been successfully processed.","timestamp":"2026-06-17T20:48:24.686660Z"}
+[2026-06-17 20:48:25] WARNING: Signature mismatch (processing anyway)
+[2026-06-17 20:48:25] FIELDS: event=payment_successful amount=2000 acc=6647907221 ref=aae814a9bb80b026563353ff4613681e7dfa6d52 sender=AUWAL IBRAHIM SABO customerEmail=oawel01@gmail.com
+[2026-06-17 20:48:25] USER: oawel01@gmail.com (id=438)
+[2026-06-17 20:48:25] PROCEED: crediting N2000 to oawel01@gmail.com
+[2026-06-17 20:48:25] WALLET: N873 → N2873
+[2026-06-17 20:48:25] HISTORY: recorded
+[2026-06-17 20:51:54] RECEIVED: {"notification_status":"payment_successful","transaction_id":"aae814a9bb80b026563353ff4613681e7dfa6d52","amount_paid":2000,"settlement_amount":1990,"settlement_fee":10,"transaction_status":"success","sender":{"name":"AUWAL IBRAHIM SABO","account_number":"9048991296","bank":"OPay"},"receiver":{"name":"Rahausub-Rah(Paymentpoint)","account_number":"6647907221","bank":"PalmPay"},"customer":{"name":"Rahama Habib shehu","email":"oawel01@gmail.com","phone":null,"customer_id":"c506217649ccddbb434fc01f254b1ddea371009a"},"description":"Your payment has been successfully processed.","timestamp":"2026-06-17T20:48:24.686660Z"}
+[2026-06-17 20:51:54] WARNING: Signature mismatch (processing anyway)
+[2026-06-17 20:51:54] FIELDS: event=payment_successful amount=2000 acc=6647907221 ref=aae814a9bb80b026563353ff4613681e7dfa6d52 sender=AUWAL IBRAHIM SABO customerEmail=oawel01@gmail.com
+[2026-06-17 20:51:54] USER: oawel01@gmail.com (id=438)
+[2026-06-17 20:51:54] SKIP: duplicate ref aae814a9bb80b026563353ff4613681e7dfa6d52 already processed
+[2026-06-18 11:14:52] RECEIVED: {"notification_status":"payment_successful","transaction_id":"c36b38d633cce01d8ad36675b78a1e9d9718c2dd","amount_paid":2500,"settlement_amount":2487.5,"settlement_fee":12.5,"transaction_status":"success","sender":{"name":"AUWAL IBRAHIM SABO","account_number":"9135749511","bank":"OPAY"},"receiver":{"name":"Rahausub-Rah(Paymentpoint)","account_number":"6647907221","bank":"PalmPay"},"customer":{"name":"Rahama Habib shehu","email":"oawel01@gmail.com","phone":null,"customer_id":"c506217649ccddbb434fc01f254b1ddea371009a"},"description":"Your payment has been successfully processed.","timestamp":"2026-06-18T11:14:52.197550Z"}
+[2026-06-18 11:14:52] WARNING: Signature mismatch (processing anyway)
+[2026-06-18 11:14:52] FIELDS: event=payment_successful amount=2500 acc=6647907221 ref=c36b38d633cce01d8ad36675b78a1e9d9718c2dd sender=AUWAL IBRAHIM SABO customerEmail=oawel01@gmail.com
+[2026-06-18 11:14:52] USER: oawel01@gmail.com (id=438)
+[2026-06-18 11:14:52] PROCEED: crediting N2500 to oawel01@gmail.com
+[2026-06-18 11:14:52] WALLET: N1773 → N4273
+[2026-06-18 11:14:52] HISTORY: recorded
+[2026-06-18 11:25:45] RECEIVED: {"notification_status":"payment_successful","transaction_id":"c36b38d633cce01d8ad36675b78a1e9d9718c2dd","amount_paid":2500,"settlement_amount":2487.5,"settlement_fee":12.5,"transaction_status":"success","sender":{"name":"AUWAL IBRAHIM SABO","account_number":"9135749511","bank":"OPAY"},"receiver":{"name":"Rahausub-Rah(Paymentpoint)","account_number":"6647907221","bank":"PalmPay"},"customer":{"name":"Rahama Habib shehu","email":"oawel01@gmail.com","phone":null,"customer_id":"c506217649ccddbb434fc01f254b1ddea371009a"},"description":"Your payment has been successfully processed.","timestamp":"2026-06-18T11:14:52.197550Z"}
+[2026-06-18 11:25:45] WARNING: Signature mismatch (processing anyway)
+[2026-06-18 11:25:45] FIELDS: event=payment_successful amount=2500 acc=6647907221 ref=c36b38d633cce01d8ad36675b78a1e9d9718c2dd sender=AUWAL IBRAHIM SABO customerEmail=oawel01@gmail.com
+[2026-06-18 11:25:45] USER: oawel01@gmail.com (id=438)
+[2026-06-18 11:25:45] SKIP: duplicate ref c36b38d633cce01d8ad36675b78a1e9d9718c2dd already processed
+[2026-06-19 11:30:12] RECEIVED: {"notification_status":"payment_successful","transaction_id":"94c16935346cdefb376a63b801d39bedae2c6d01","amount_paid":500,"settlement_amount":497.5,"settlement_fee":2.5,"transaction_status":"success","sender":{"name":"AUWAL IBRAHIM SABO","account_number":"9135749511","bank":"OPAY"},"receiver":{"name":"Rahausub-Auw(Paymentpoint)","account_number":"6601394459","bank":"PalmPay"},"customer":{"name":"Auwal Ibrahim Sabo","email":"rahausub@gmail.com","phone":null,"customer_id":"06415c94e410b89708b556a2281b3fc52fd803a2"},"description":"Your payment has been successfully processed.","timestamp":"2026-06-19T11:30:11.670769Z"}
+[2026-06-19 11:30:12] WARNING: Signature mismatch (processing anyway)
+[2026-06-19 11:30:12] FIELDS: event=payment_successful amount=500 acc=6601394459 ref=94c16935346cdefb376a63b801d39bedae2c6d01 sender=AUWAL IBRAHIM SABO customerEmail=rahausub@gmail.com
+[2026-06-19 11:30:12] USER: rahausub@gmail.com (id=527)
+[2026-06-19 11:30:12] PROCEED: crediting N500 to rahausub@gmail.com
+[2026-06-19 11:30:12] WALLET: N0 → N500
+[2026-06-19 11:30:12] HISTORY: recorded
+[2026-06-19 11:32:03] RECEIVED: {"notification_status":"payment_successful","transaction_id":"94c16935346cdefb376a63b801d39bedae2c6d01","amount_paid":500,"settlement_amount":497.5,"settlement_fee":2.5,"transaction_status":"success","sender":{"name":"AUWAL IBRAHIM SABO","account_number":"9135749511","bank":"OPAY"},"receiver":{"name":"Rahausub-Auw(Paymentpoint)","account_number":"6601394459","bank":"PalmPay"},"customer":{"name":"Auwal Ibrahim Sabo","email":"rahausub@gmail.com","phone":null,"customer_id":"06415c94e410b89708b556a2281b3fc52fd803a2"},"description":"Your payment has been successfully processed.","timestamp":"2026-06-19T11:30:11.670769Z"}
+[2026-06-19 11:32:03] WARNING: Signature mismatch (processing anyway)
+[2026-06-19 11:32:03] FIELDS: event=payment_successful amount=500 acc=6601394459 ref=94c16935346cdefb376a63b801d39bedae2c6d01 sender=AUWAL IBRAHIM SABO customerEmail=rahausub@gmail.com
+[2026-06-19 11:32:03] USER: rahausub@gmail.com (id=527)
+[2026-06-19 11:32:03] SKIP: duplicate ref 94c16935346cdefb376a63b801d39bedae2c6d01 already processed
+[2026-06-19 11:39:51] RECEIVED: {"notification_status":"payment_successful","transaction_id":"7f149cc0aba2bfdbbd26cfeb8a23c5e3b65507f3","amount_paid":100,"settlement_amount":99.5,"settlement_fee":0.5,"transaction_status":"success","sender":{"name":"AUWAL IBRAHIM SABO","account_number":"9135749511","bank":"OPAY"},"receiver":{"name":"Rahausub-Auw(Paymentpoint)","account_number":"6601394459","bank":"PalmPay"},"customer":{"name":"Auwal Ibrahim Sabo","email":"rahausub@gmail.com","phone":null,"customer_id":"06415c94e410b89708b556a2281b3fc52fd803a2"},"description":"Your payment has been successfully processed.","timestamp":"2026-06-19T11:39:51.166510Z"}
+[2026-06-19 11:39:51] WARNING: Signature mismatch (processing anyway)
+[2026-06-19 11:39:51] FIELDS: event=payment_successful amount=100 acc=6601394459 ref=7f149cc0aba2bfdbbd26cfeb8a23c5e3b65507f3 sender=AUWAL IBRAHIM SABO customerEmail=rahausub@gmail.com
+[2026-06-19 11:39:51] USER: rahausub@gmail.com (id=527)
+[2026-06-19 11:39:51] PROCEED: crediting N100 to rahausub@gmail.com
+[2026-06-19 11:39:51] WALLET: N200 → N300
+[2026-06-19 11:39:51] HISTORY: recorded
+[2026-06-19 11:42:00] RECEIVED: {"notification_status":"payment_successful","transaction_id":"7f149cc0aba2bfdbbd26cfeb8a23c5e3b65507f3","amount_paid":100,"settlement_amount":99.5,"settlement_fee":0.5,"transaction_status":"success","sender":{"name":"AUWAL IBRAHIM SABO","account_number":"9135749511","bank":"OPAY"},"receiver":{"name":"Rahausub-Auw(Paymentpoint)","account_number":"6601394459","bank":"PalmPay"},"customer":{"name":"Auwal Ibrahim Sabo","email":"rahausub@gmail.com","phone":null,"customer_id":"06415c94e410b89708b556a2281b3fc52fd803a2"},"description":"Your payment has been successfully processed.","timestamp":"2026-06-19T11:39:51.166510Z"}
+[2026-06-19 11:42:00] WARNING: Signature mismatch (processing anyway)
+[2026-06-19 11:42:00] FIELDS: event=payment_successful amount=100 acc=6601394459 ref=7f149cc0aba2bfdbbd26cfeb8a23c5e3b65507f3 sender=AUWAL IBRAHIM SABO customerEmail=rahausub@gmail.com
+[2026-06-19 11:42:00] USER: rahausub@gmail.com (id=527)
+[2026-06-19 11:42:00] SKIP: duplicate ref 7f149cc0aba2bfdbbd26cfeb8a23c5e3b65507f3 already processed
+[2026-06-19 14:38:23] RECEIVED: {"notification_status":"payment_successful","transaction_id":"0c7c8585da816915275b8373f7079e13f559524b","amount_paid":500,"settlement_amount":497.5,"settlement_fee":2.5,"transaction_status":"success","sender":{"name":"UMAR BADAMASI","account_number":"9067376357","bank":"OPay"},"receiver":{"name":"Rahausub-Uma(Paymentpoint)","account_number":"6631005359","bank":"PalmPay"},"customer":{"name":"Umar Badamasi","email":"badamasiu486@gmail.com","phone":null,"customer_id":"536f33dc40c9f6d7937742c6f33c99f1f1b31bbe"},"description":"Your payment has been successfully processed.","timestamp":"2026-06-19T14:38:23.425984Z"}
+[2026-06-19 14:38:23] WARNING: Signature mismatch (processing anyway)
+[2026-06-19 14:38:23] FIELDS: event=payment_successful amount=500 acc=6631005359 ref=0c7c8585da816915275b8373f7079e13f559524b sender=UMAR BADAMASI customerEmail=badamasiu486@gmail.com
+[2026-06-19 14:38:23] USER: badamasiu486@gmail.com (id=508)
+[2026-06-19 14:38:23] PROCEED: crediting N500 to badamasiu486@gmail.com
+[2026-06-19 14:38:23] WALLET: N0 → N500
+[2026-06-19 14:38:23] HISTORY: recorded
+[2026-06-19 14:41:42] RECEIVED: {"notification_status":"payment_successful","transaction_id":"0c7c8585da816915275b8373f7079e13f559524b","amount_paid":500,"settlement_amount":497.5,"settlement_fee":2.5,"transaction_status":"success","sender":{"name":"UMAR BADAMASI","account_number":"9067376357","bank":"OPay"},"receiver":{"name":"Rahausub-Uma(Paymentpoint)","account_number":"6631005359","bank":"PalmPay"},"customer":{"name":"Umar Badamasi","email":"badamasiu486@gmail.com","phone":null,"customer_id":"536f33dc40c9f6d7937742c6f33c99f1f1b31bbe"},"description":"Your payment has been successfully processed.","timestamp":"2026-06-19T14:38:23.425984Z"}
+[2026-06-19 14:41:42] WARNING: Signature mismatch (processing anyway)
+[2026-06-19 14:41:42] FIELDS: event=payment_successful amount=500 acc=6631005359 ref=0c7c8585da816915275b8373f7079e13f559524b sender=UMAR BADAMASI customerEmail=badamasiu486@gmail.com
+[2026-06-19 14:41:42] USER: badamasiu486@gmail.com (id=508)
+[2026-06-19 14:41:42] SKIP: duplicate ref 0c7c8585da816915275b8373f7079e13f559524b already processed
+[2026-06-20 12:13:57] RECEIVED: {"notification_status":"payment_successful","transaction_id":"494cb12b8084c78c037ce875ae24f3ff33f6c573","amount_paid":100,"settlement_amount":99.5,"settlement_fee":0.5,"transaction_status":"success","sender":{"name":"AUWAL IBRAHIM SABO","account_number":"9135749511","bank":"OPay"},"receiver":{"name":"Rahausub-Auw(Paymentpoint)","account_number":"6601394459","bank":"PalmPay"},"customer":{"name":"Auwal Ibrahim Sabo","email":"rahausub@gmail.com","phone":null,"customer_id":"06415c94e410b89708b556a2281b3fc52fd803a2"},"description":"Your payment has been successfully processed.","timestamp":"2026-06-20T12:13:56.929806Z"}
+[2026-06-20 12:13:57] WARNING: Signature mismatch (processing anyway)
+[2026-06-20 12:13:57] FIELDS: event=payment_successful amount=100 acc=6601394459 ref=494cb12b8084c78c037ce875ae24f3ff33f6c573 sender=AUWAL IBRAHIM SABO customerEmail=rahausub@gmail.com
+[2026-06-20 12:13:57] USER: rahausub@gmail.com (id=527)
+[2026-06-20 12:13:57] PROCEED: crediting N100 to rahausub@gmail.com
+[2026-06-20 12:13:57] WALLET: N300 → N400
+[2026-06-20 12:13:57] HISTORY: recorded
+[2026-06-20 12:40:57] RECEIVED: {"notification_status":"payment_successful","transaction_id":"494cb12b8084c78c037ce875ae24f3ff33f6c573","amount_paid":100,"settlement_amount":99.5,"settlement_fee":0.5,"transaction_status":"success","sender":{"name":"AUWAL IBRAHIM SABO","account_number":"9135749511","bank":"OPay"},"receiver":{"name":"Rahausub-Auw(Paymentpoint)","account_number":"6601394459","bank":"PalmPay"},"customer":{"name":"Auwal Ibrahim Sabo","email":"rahausub@gmail.com","phone":null,"customer_id":"06415c94e410b89708b556a2281b3fc52fd803a2"},"description":"Your payment has been successfully processed.","timestamp":"2026-06-20T12:13:56.929806Z"}
+[2026-06-20 12:40:57] WARNING: Signature mismatch (processing anyway)
+[2026-06-20 12:40:57] FIELDS: event=payment_successful amount=100 acc=6601394459 ref=494cb12b8084c78c037ce875ae24f3ff33f6c573 sender=AUWAL IBRAHIM SABO customerEmail=rahausub@gmail.com
+[2026-06-20 12:40:57] USER: rahausub@gmail.com (id=527)
+[2026-06-20 12:40:57] SKIP: duplicate ref 494cb12b8084c78c037ce875ae24f3ff33f6c573 already processed
+[2026-06-20 17:31:08] RECEIVED: {"notification_status":"payment_successful","transaction_id":"3a78dfd5482cd76ca7cd82d90d55871010796a76","amount_paid":290,"settlement_amount":288.55000000000001136868377216160297393798828125,"settlement_fee":1.4499999999999999555910790149937383830547332763671875,"transaction_status":"success","sender":{"name":"AUWAL IBRAHIM SABO","account_number":"9135749511","bank":"OPay"},"receiver":{"name":"Rahausub-Rah(Paymentpoint)","account_number":"6647907221","bank":"PalmPay"},"customer":{"name":"Rahama Habib shehu","email":"oawel01@gmail.com","phone":null,"customer_id":"c506217649ccddbb434fc01f254b1ddea371009a"},"description":"Your payment has been successfully processed.","timestamp":"2026-06-20T17:31:08.275155Z"}
+[2026-06-20 17:31:08] WARNING: Signature mismatch (processing anyway)
+[2026-06-20 17:31:08] FIELDS: event=payment_successful amount=290 acc=6647907221 ref=3a78dfd5482cd76ca7cd82d90d55871010796a76 sender=AUWAL IBRAHIM SABO customerEmail=oawel01@gmail.com
+[2026-06-20 17:31:08] USER: oawel01@gmail.com (id=438)
+[2026-06-20 17:31:08] PROCEED: crediting N290 to oawel01@gmail.com
+[2026-06-20 17:31:08] WALLET: N83 → N373
+[2026-06-20 17:31:08] HISTORY: recorded
+[2026-06-20 17:36:58] RECEIVED: {"notification_status":"payment_successful","transaction_id":"3a78dfd5482cd76ca7cd82d90d55871010796a76","amount_paid":290,"settlement_amount":288.55000000000001136868377216160297393798828125,"settlement_fee":1.4499999999999999555910790149937383830547332763671875,"transaction_status":"success","sender":{"name":"AUWAL IBRAHIM SABO","account_number":"9135749511","bank":"OPay"},"receiver":{"name":"Rahausub-Rah(Paymentpoint)","account_number":"6647907221","bank":"PalmPay"},"customer":{"name":"Rahama Habib shehu","email":"oawel01@gmail.com","phone":null,"customer_id":"c506217649ccddbb434fc01f254b1ddea371009a"},"description":"Your payment has been successfully processed.","timestamp":"2026-06-20T17:31:08.275155Z"}
+[2026-06-20 17:36:58] WARNING: Signature mismatch (processing anyway)
+[2026-06-20 17:36:58] FIELDS: event=payment_successful amount=290 acc=6647907221 ref=3a78dfd5482cd76ca7cd82d90d55871010796a76 sender=AUWAL IBRAHIM SABO customerEmail=oawel01@gmail.com
+[2026-06-20 17:36:58] USER: oawel01@gmail.com (id=438)
+[2026-06-20 17:36:58] SKIP: duplicate ref 3a78dfd5482cd76ca7cd82d90d55871010796a76 already processed
+[2026-06-21 10:28:46] RECEIVED: {"notification_status":"payment_successful","transaction_id":"d59c41220228e67e6b295dcb248c1793ea7b51b3","amount_paid":500,"settlement_amount":497.5,"settlement_fee":2.5,"transaction_status":"success","sender":{"name":"UMAR BADAMASI","account_number":"9067376357","bank":"OPAY"},"receiver":{"name":"Rahausub-Uma(Paymentpoint)","account_number":"6631005359","bank":"PalmPay"},"customer":{"name":"Umar Badamasi","email":"badamasiu486@gmail.com","phone":null,"customer_id":"536f33dc40c9f6d7937742c6f33c99f1f1b31bbe"},"description":"Your payment has been successfully processed.","timestamp":"2026-06-21T10:28:45.951901Z"}
+[2026-06-21 10:28:46] WARNING: Signature mismatch (processing anyway)
+[2026-06-21 10:28:46] FIELDS: event=payment_successful amount=500 acc=6631005359 ref=d59c41220228e67e6b295dcb248c1793ea7b51b3 sender=UMAR BADAMASI customerEmail=badamasiu486@gmail.com
+[2026-06-21 10:28:46] USER: badamasiu486@gmail.com (id=508)
+[2026-06-21 10:28:46] PROCEED: crediting N500 to badamasiu486@gmail.com
+[2026-06-21 10:28:46] WALLET: N5 → N505
+[2026-06-21 10:28:46] HISTORY: recorded
+[2026-06-21 10:32:01] RECEIVED: {"notification_status":"payment_successful","transaction_id":"d59c41220228e67e6b295dcb248c1793ea7b51b3","amount_paid":500,"settlement_amount":497.5,"settlement_fee":2.5,"transaction_status":"success","sender":{"name":"UMAR BADAMASI","account_number":"9067376357","bank":"OPAY"},"receiver":{"name":"Rahausub-Uma(Paymentpoint)","account_number":"6631005359","bank":"PalmPay"},"customer":{"name":"Umar Badamasi","email":"badamasiu486@gmail.com","phone":null,"customer_id":"536f33dc40c9f6d7937742c6f33c99f1f1b31bbe"},"description":"Your payment has been successfully processed.","timestamp":"2026-06-21T10:28:45.951901Z"}
+[2026-06-21 10:32:01] WARNING: Signature mismatch (processing anyway)
+[2026-06-21 10:32:01] FIELDS: event=payment_successful amount=500 acc=6631005359 ref=d59c41220228e67e6b295dcb248c1793ea7b51b3 sender=UMAR BADAMASI customerEmail=badamasiu486@gmail.com
+[2026-06-21 10:32:01] USER: badamasiu486@gmail.com (id=508)
+[2026-06-21 10:32:01] SKIP: duplicate ref d59c41220228e67e6b295dcb248c1793ea7b51b3 already processed
+[2026-06-21 15:27:41] RECEIVED: {"notification_status":"payment_successful","transaction_id":"5bfc27945fd1dfc623bc8699b464adf51d433cd5","amount_paid":2000,"settlement_amount":1990,"settlement_fee":10,"transaction_status":"success","sender":{"name":"AUWAL IBRAHIM SABO","account_number":"9048991296","bank":"PALMPAY_INNER"},"receiver":{"name":"Rahausub-Rah(Paymentpoint)","account_number":"6647907221","bank":"PalmPay"},"customer":{"name":"Rahama Habib shehu","email":"oawel01@gmail.com","phone":null,"customer_id":"c506217649ccddbb434fc01f254b1ddea371009a"},"description":"Your payment has been successfully processed.","timestamp":"2026-06-21T15:27:41.401504Z"}
+[2026-06-21 15:27:41] WARNING: Signature mismatch (processing anyway)
+[2026-06-21 15:27:41] FIELDS: event=payment_successful amount=2000 acc=6647907221 ref=5bfc27945fd1dfc623bc8699b464adf51d433cd5 sender=AUWAL IBRAHIM SABO customerEmail=oawel01@gmail.com
+[2026-06-21 15:27:41] USER: oawel01@gmail.com (id=438)
+[2026-06-21 15:27:41] PROCEED: crediting N2000 to oawel01@gmail.com
+[2026-06-21 15:27:41] WALLET: N73 → N2073
+[2026-06-21 15:27:41] HISTORY: recorded
+[2026-06-21 15:31:36] RECEIVED: {"notification_status":"payment_successful","transaction_id":"5bfc27945fd1dfc623bc8699b464adf51d433cd5","amount_paid":2000,"settlement_amount":1990,"settlement_fee":10,"transaction_status":"success","sender":{"name":"AUWAL IBRAHIM SABO","account_number":"9048991296","bank":"PALMPAY_INNER"},"receiver":{"name":"Rahausub-Rah(Paymentpoint)","account_number":"6647907221","bank":"PalmPay"},"customer":{"name":"Rahama Habib shehu","email":"oawel01@gmail.com","phone":null,"customer_id":"c506217649ccddbb434fc01f254b1ddea371009a"},"description":"Your payment has been successfully processed.","timestamp":"2026-06-21T15:27:41.401504Z"}
+[2026-06-21 15:31:36] WARNING: Signature mismatch (processing anyway)
+[2026-06-21 15:31:36] FIELDS: event=payment_successful amount=2000 acc=6647907221 ref=5bfc27945fd1dfc623bc8699b464adf51d433cd5 sender=AUWAL IBRAHIM SABO customerEmail=oawel01@gmail.com
+[2026-06-21 15:31:36] USER: oawel01@gmail.com (id=438)
+[2026-06-21 15:31:36] SKIP: duplicate ref 5bfc27945fd1dfc623bc8699b464adf51d433cd5 already processed
+[2026-06-21 15:31:51] RECEIVED: {"notification_status":"payment_successful","transaction_id":"568df2383034ec32612f465350e2c6062b9b97e9","amount_paid":1000,"settlement_amount":995,"settlement_fee":5,"transaction_status":"success","sender":{"name":"AUWAL IBRAHIM SABO","account_number":"9048991296","bank":"PALMPAY_INNER"},"receiver":{"name":"Rahausub-Rah(Paymentpoint)","account_number":"6647907221","bank":"PalmPay"},"customer":{"name":"Rahama Habib shehu","email":"oawel01@gmail.com","phone":null,"customer_id":"c506217649ccddbb434fc01f254b1ddea371009a"},"description":"Your payment has been successfully processed.","timestamp":"2026-06-21T15:31:51.390062Z"}
+[2026-06-21 15:31:51] WARNING: Signature mismatch (processing anyway)
+[2026-06-21 15:31:51] FIELDS: event=payment_successful amount=1000 acc=6647907221 ref=568df2383034ec32612f465350e2c6062b9b97e9 sender=AUWAL IBRAHIM SABO customerEmail=oawel01@gmail.com
+[2026-06-21 15:31:51] USER: oawel01@gmail.com (id=438)
+[2026-06-21 15:31:51] PROCEED: crediting N1000 to oawel01@gmail.com
+[2026-06-21 15:31:51] WALLET: N2073 → N3073
+[2026-06-21 15:31:51] HISTORY: recorded
+[2026-06-21 15:36:50] RECEIVED: {"notification_status":"payment_successful","transaction_id":"568df2383034ec32612f465350e2c6062b9b97e9","amount_paid":1000,"settlement_amount":995,"settlement_fee":5,"transaction_status":"success","sender":{"name":"AUWAL IBRAHIM SABO","account_number":"9048991296","bank":"PALMPAY_INNER"},"receiver":{"name":"Rahausub-Rah(Paymentpoint)","account_number":"6647907221","bank":"PalmPay"},"customer":{"name":"Rahama Habib shehu","email":"oawel01@gmail.com","phone":null,"customer_id":"c506217649ccddbb434fc01f254b1ddea371009a"},"description":"Your payment has been successfully processed.","timestamp":"2026-06-21T15:31:51.390062Z"}
+[2026-06-21 15:36:50] WARNING: Signature mismatch (processing anyway)
+[2026-06-21 15:36:50] FIELDS: event=payment_successful amount=1000 acc=6647907221 ref=568df2383034ec32612f465350e2c6062b9b97e9 sender=AUWAL IBRAHIM SABO customerEmail=oawel01@gmail.com
+[2026-06-21 15:36:50] USER: oawel01@gmail.com (id=438)
+[2026-06-21 15:36:50] SKIP: duplicate ref 568df2383034ec32612f465350e2c6062b9b97e9 already processed
+[2026-06-21 18:17:19] RECEIVED: {"notification_status":"payment_successful","transaction_id":"08868a9e52a022a46594bb673c12053473007a77","amount_paid":2000,"settlement_amount":1990,"settlement_fee":10,"transaction_status":"success","sender":{"name":"AUWAL IBRAHIM SABO","account_number":"9048991296","bank":"PALMPAY_INNER"},"receiver":{"name":"Rahausub-Rah(Paymentpoint)","account_number":"6647907221","bank":"PalmPay"},"customer":{"name":"Rahama Habib shehu","email":"oawel01@gmail.com","phone":null,"customer_id":"c506217649ccddbb434fc01f254b1ddea371009a"},"description":"Your payment has been successfully processed.","timestamp":"2026-06-21T18:17:19.468321Z"}
+[2026-06-21 18:17:19] WARNING: Signature mismatch (processing anyway)
+[2026-06-21 18:17:19] FIELDS: event=payment_successful amount=2000 acc=6647907221 ref=08868a9e52a022a46594bb673c12053473007a77 sender=AUWAL IBRAHIM SABO customerEmail=oawel01@gmail.com
+[2026-06-21 18:17:19] USER: oawel01@gmail.com (id=438)
+[2026-06-21 18:17:19] PROCEED: crediting N2000 to oawel01@gmail.com
+[2026-06-21 18:17:19] WALLET: N373 → N2373
+[2026-06-21 18:17:19] HISTORY: recorded
+[2026-06-21 18:19:04] RECEIVED: {"notification_status":"payment_successful","transaction_id":"f10662d3e781346a49d06efd7c8d81436e654f56","amount_paid":200,"settlement_amount":199,"settlement_fee":1,"transaction_status":"success","sender":{"name":"AUWAL IBRAHIM SABO","account_number":"9048991296","bank":"PALMPAY_INNER"},"receiver":{"name":"Rahausub-Rah(Paymentpoint)","account_number":"6647907221","bank":"PalmPay"},"customer":{"name":"Rahama Habib shehu","email":"oawel01@gmail.com","phone":null,"customer_id":"c506217649ccddbb434fc01f254b1ddea371009a"},"description":"Your payment has been successfully processed.","timestamp":"2026-06-21T18:19:04.682389Z"}
+[2026-06-21 18:19:04] WARNING: Signature mismatch (processing anyway)
+[2026-06-21 18:19:04] FIELDS: event=payment_successful amount=200 acc=6647907221 ref=f10662d3e781346a49d06efd7c8d81436e654f56 sender=AUWAL IBRAHIM SABO customerEmail=oawel01@gmail.com
+[2026-06-21 18:19:04] USER: oawel01@gmail.com (id=438)
+[2026-06-21 18:19:04] PROCEED: crediting N200 to oawel01@gmail.com
+[2026-06-21 18:19:04] WALLET: N2373 → N2573
+[2026-06-21 18:19:04] HISTORY: recorded
+[2026-06-21 18:21:53] RECEIVED: {"notification_status":"payment_successful","transaction_id":"08868a9e52a022a46594bb673c12053473007a77","amount_paid":2000,"settlement_amount":1990,"settlement_fee":10,"transaction_status":"success","sender":{"name":"AUWAL IBRAHIM SABO","account_number":"9048991296","bank":"PALMPAY_INNER"},"receiver":{"name":"Rahausub-Rah(Paymentpoint)","account_number":"6647907221","bank":"PalmPay"},"customer":{"name":"Rahama Habib shehu","email":"oawel01@gmail.com","phone":null,"customer_id":"c506217649ccddbb434fc01f254b1ddea371009a"},"description":"Your payment has been successfully processed.","timestamp":"2026-06-21T18:17:19.468321Z"}
+[2026-06-21 18:21:53] WARNING: Signature mismatch (processing anyway)
+[2026-06-21 18:21:53] FIELDS: event=payment_successful amount=2000 acc=6647907221 ref=08868a9e52a022a46594bb673c12053473007a77 sender=AUWAL IBRAHIM SABO customerEmail=oawel01@gmail.com
+[2026-06-21 18:21:53] USER: oawel01@gmail.com (id=438)
+[2026-06-21 18:21:53] SKIP: duplicate ref 08868a9e52a022a46594bb673c12053473007a77 already processed
+[2026-06-21 18:22:07] RECEIVED: {"notification_status":"payment_successful","transaction_id":"f10662d3e781346a49d06efd7c8d81436e654f56","amount_paid":200,"settlement_amount":199,"settlement_fee":1,"transaction_status":"success","sender":{"name":"AUWAL IBRAHIM SABO","account_number":"9048991296","bank":"PALMPAY_INNER"},"receiver":{"name":"Rahausub-Rah(Paymentpoint)","account_number":"6647907221","bank":"PalmPay"},"customer":{"name":"Rahama Habib shehu","email":"oawel01@gmail.com","phone":null,"customer_id":"c506217649ccddbb434fc01f254b1ddea371009a"},"description":"Your payment has been successfully processed.","timestamp":"2026-06-21T18:19:04.682389Z"}
+[2026-06-21 18:22:07] WARNING: Signature mismatch (processing anyway)
+[2026-06-21 18:22:07] FIELDS: event=payment_successful amount=200 acc=6647907221 ref=f10662d3e781346a49d06efd7c8d81436e654f56 sender=AUWAL IBRAHIM SABO customerEmail=oawel01@gmail.com
+[2026-06-21 18:22:07] USER: oawel01@gmail.com (id=438)
+[2026-06-21 18:22:07] SKIP: duplicate ref f10662d3e781346a49d06efd7c8d81436e654f56 already processed
+[2026-06-23 08:00:16] RECEIVED: {"notification_status":"payment_successful","transaction_id":"a68ed7a0d252a664c92a8d26826b530965387c3d","amount_paid":2000,"settlement_amount":1990,"settlement_fee":10,"transaction_status":"success","sender":{"name":"AUWAL IBRAHIM SABO","account_number":"9048991296","bank":"PALMPAY_INNER"},"receiver":{"name":"Rahausub-Rah(Paymentpoint)","account_number":"6647907221","bank":"PalmPay"},"customer":{"name":"Rahama Habib shehu","email":"oawel01@gmail.com","phone":null,"customer_id":"c506217649ccddbb434fc01f254b1ddea371009a"},"description":"Your payment has been successfully processed.","timestamp":"2026-06-23T08:00:16.420418Z"}
+[2026-06-23 08:00:16] WARNING: Signature mismatch (processing anyway)
+[2026-06-23 08:00:16] FIELDS: event=payment_successful amount=2000 acc=6647907221 ref=a68ed7a0d252a664c92a8d26826b530965387c3d sender=AUWAL IBRAHIM SABO customerEmail=oawel01@gmail.com
+[2026-06-23 08:00:16] USER: oawel01@gmail.com (id=438)
+[2026-06-23 08:00:16] PROCEED: crediting N2000 to oawel01@gmail.com
+[2026-06-23 08:00:16] WALLET: N183 → N2183
+[2026-06-23 08:00:16] HISTORY: recorded
+[2026-06-23 08:01:50] RECEIVED: {"notification_status":"payment_successful","transaction_id":"a68ed7a0d252a664c92a8d26826b530965387c3d","amount_paid":2000,"settlement_amount":1990,"settlement_fee":10,"transaction_status":"success","sender":{"name":"AUWAL IBRAHIM SABO","account_number":"9048991296","bank":"PALMPAY_INNER"},"receiver":{"name":"Rahausub-Rah(Paymentpoint)","account_number":"6647907221","bank":"PalmPay"},"customer":{"name":"Rahama Habib shehu","email":"oawel01@gmail.com","phone":null,"customer_id":"c506217649ccddbb434fc01f254b1ddea371009a"},"description":"Your payment has been successfully processed.","timestamp":"2026-06-23T08:00:16.420418Z"}
+[2026-06-23 08:01:50] WARNING: Signature mismatch (processing anyway)
+[2026-06-23 08:01:50] FIELDS: event=payment_successful amount=2000 acc=6647907221 ref=a68ed7a0d252a664c92a8d26826b530965387c3d sender=AUWAL IBRAHIM SABO customerEmail=oawel01@gmail.com
+[2026-06-23 08:01:50] USER: oawel01@gmail.com (id=438)
+[2026-06-23 08:01:50] SKIP: duplicate ref a68ed7a0d252a664c92a8d26826b530965387c3d already processed
+[2026-06-23 14:24:03] RECEIVED: {"notification_status":"payment_successful","transaction_id":"45e74e80c29203fb574883dfb70212db261fa20d","amount_paid":10000,"settlement_amount":9950,"settlement_fee":50,"transaction_status":"success","sender":{"name":"AUWAL IBRAHIM SABO","account_number":"9048991296","bank":"PALMPAY_INNER"},"receiver":{"name":"Rahausub-Rah(Paymentpoint)","account_number":"6647907221","bank":"PalmPay"},"customer":{"name":"Rahama Habib shehu","email":"oawel01@gmail.com","phone":null,"customer_id":"c506217649ccddbb434fc01f254b1ddea371009a"},"description":"Your payment has been successfully processed.","timestamp":"2026-06-23T14:24:03.003318Z"}
+[2026-06-23 14:24:03] WARNING: Signature mismatch (processing anyway)
+[2026-06-23 14:24:03] FIELDS: event=payment_successful amount=10000 acc=6647907221 ref=45e74e80c29203fb574883dfb70212db261fa20d sender=AUWAL IBRAHIM SABO customerEmail=oawel01@gmail.com
+[2026-06-23 14:24:03] USER: oawel01@gmail.com (id=438)
+[2026-06-23 14:24:03] PROCEED: crediting N10000 to oawel01@gmail.com
+[2026-06-23 14:24:03] WALLET: N783 → N10783
+[2026-06-23 14:24:03] HISTORY: recorded
+[2026-06-23 14:27:04] RECEIVED: {"notification_status":"payment_successful","transaction_id":"45e74e80c29203fb574883dfb70212db261fa20d","amount_paid":10000,"settlement_amount":9950,"settlement_fee":50,"transaction_status":"success","sender":{"name":"AUWAL IBRAHIM SABO","account_number":"9048991296","bank":"PALMPAY_INNER"},"receiver":{"name":"Rahausub-Rah(Paymentpoint)","account_number":"6647907221","bank":"PalmPay"},"customer":{"name":"Rahama Habib shehu","email":"oawel01@gmail.com","phone":null,"customer_id":"c506217649ccddbb434fc01f254b1ddea371009a"},"description":"Your payment has been successfully processed.","timestamp":"2026-06-23T14:24:03.003318Z"}
+[2026-06-23 14:27:04] WARNING: Signature mismatch (processing anyway)
+[2026-06-23 14:27:04] FIELDS: event=payment_successful amount=10000 acc=6647907221 ref=45e74e80c29203fb574883dfb70212db261fa20d sender=AUWAL IBRAHIM SABO customerEmail=oawel01@gmail.com
+[2026-06-23 14:27:04] USER: oawel01@gmail.com (id=438)
+[2026-06-23 14:27:04] SKIP: duplicate ref 45e74e80c29203fb574883dfb70212db261fa20d already processed
+[2026-06-24 07:55:24] RECEIVED: {"notification_status":"payment_successful","transaction_id":"c4e5ce9a40f09351a399630ca29f3041efb5e654","amount_paid":10000,"settlement_amount":9950,"settlement_fee":50,"transaction_status":"success","sender":{"name":"AUWAL IBRAHIM SABO","account_number":"9048991296","bank":"PALMPAY_INNER"},"receiver":{"name":"Rahausub-Rah(Paymentpoint)","account_number":"6647907221","bank":"PalmPay"},"customer":{"name":"Rahama Habib shehu","email":"oawel01@gmail.com","phone":null,"customer_id":"c506217649ccddbb434fc01f254b1ddea371009a"},"description":"Your payment has been successfully processed.","timestamp":"2026-06-24T07:55:24.243648Z"}
+[2026-06-24 07:55:24] WARNING: Signature mismatch (processing anyway)
+[2026-06-24 07:55:24] FIELDS: event=payment_successful amount=10000 acc=6647907221 ref=c4e5ce9a40f09351a399630ca29f3041efb5e654 sender=AUWAL IBRAHIM SABO customerEmail=oawel01@gmail.com
+[2026-06-24 07:55:24] USER: oawel01@gmail.com (id=438)
+[2026-06-24 07:55:24] PROCEED: crediting N10000 to oawel01@gmail.com
+[2026-06-24 07:55:24] WALLET: N483 → N10483
+[2026-06-24 07:55:24] HISTORY: recorded
+[2026-06-24 07:57:27] RECEIVED: {"notification_status":"payment_successful","transaction_id":"c4e5ce9a40f09351a399630ca29f3041efb5e654","amount_paid":10000,"settlement_amount":9950,"settlement_fee":50,"transaction_status":"success","sender":{"name":"AUWAL IBRAHIM SABO","account_number":"9048991296","bank":"PALMPAY_INNER"},"receiver":{"name":"Rahausub-Rah(Paymentpoint)","account_number":"6647907221","bank":"PalmPay"},"customer":{"name":"Rahama Habib shehu","email":"oawel01@gmail.com","phone":null,"customer_id":"c506217649ccddbb434fc01f254b1ddea371009a"},"description":"Your payment has been successfully processed.","timestamp":"2026-06-24T07:55:24.243648Z"}
+[2026-06-24 07:57:27] WARNING: Signature mismatch (processing anyway)
+[2026-06-24 07:57:27] FIELDS: event=payment_successful amount=10000 acc=6647907221 ref=c4e5ce9a40f09351a399630ca29f3041efb5e654 sender=AUWAL IBRAHIM SABO customerEmail=oawel01@gmail.com
+[2026-06-24 07:57:27] USER: oawel01@gmail.com (id=438)
+[2026-06-24 07:57:27] SKIP: duplicate ref c4e5ce9a40f09351a399630ca29f3041efb5e654 already processed
+[2026-06-26 07:47:03] RECEIVED: {"notification_status":"payment_successful","transaction_id":"7268152f8228f60a6ccb3a0f6bbfdfc9cfadbdf7","amount_paid":500,"settlement_amount":497.5,"settlement_fee":2.5,"transaction_status":"success","sender":{"name":"Bikyen Global Nigeria Limited","account_number":"5342096071","bank":"Moniepoint Microfinance Bank"},"receiver":{"name":"Rahausub-Bit(Paymentpoint)","account_number":"6648103817","bank":"PalmPay"},"customer":{"name":"Bitrus Iliya","email":"kingbitrus82@gmail.com","phone":null,"customer_id":"274d294f12e1b5a51ba4917dad1a6b7b9490d0f3"},"description":"Your payment has been successfully processed.","timestamp":"2026-06-26T07:47:03.030975Z"}
+[2026-06-26 07:47:03] WARNING: Signature mismatch (processing anyway)
+[2026-06-26 07:47:03] FIELDS: event=payment_successful amount=500 acc=6648103817 ref=7268152f8228f60a6ccb3a0f6bbfdfc9cfadbdf7 sender=Bikyen Global Nigeria Limited customerEmail=kingbitrus82@gmail.com
+[2026-06-26 07:47:03] USER: kingbitrus82@gmail.com (id=514)
+[2026-06-26 07:47:03] PROCEED: crediting N500 to kingbitrus82@gmail.com
+[2026-06-26 07:47:03] WALLET: N995 → N1495
+[2026-06-26 07:47:03] HISTORY: recorded
+[2026-06-26 07:51:46] RECEIVED: {"notification_status":"payment_successful","transaction_id":"7268152f8228f60a6ccb3a0f6bbfdfc9cfadbdf7","amount_paid":500,"settlement_amount":497.5,"settlement_fee":2.5,"transaction_status":"success","sender":{"name":"Bikyen Global Nigeria Limited","account_number":"5342096071","bank":"Moniepoint Microfinance Bank"},"receiver":{"name":"Rahausub-Bit(Paymentpoint)","account_number":"6648103817","bank":"PalmPay"},"customer":{"name":"Bitrus Iliya","email":"kingbitrus82@gmail.com","phone":null,"customer_id":"274d294f12e1b5a51ba4917dad1a6b7b9490d0f3"},"description":"Your payment has been successfully processed.","timestamp":"2026-06-26T07:47:03.030975Z"}
+[2026-06-26 07:51:46] WARNING: Signature mismatch (processing anyway)
+[2026-06-26 07:51:46] FIELDS: event=payment_successful amount=500 acc=6648103817 ref=7268152f8228f60a6ccb3a0f6bbfdfc9cfadbdf7 sender=Bikyen Global Nigeria Limited customerEmail=kingbitrus82@gmail.com
+[2026-06-26 07:51:46] USER: kingbitrus82@gmail.com (id=514)
+[2026-06-26 07:51:46] SKIP: duplicate ref 7268152f8228f60a6ccb3a0f6bbfdfc9cfadbdf7 already processed
+[2026-07-04 22:23:53] RECEIVED: {"notification_status":"payment_successful","transaction_id":"feb2f7fc3bd554d950251c84b0c73e29ecea9025","amount_paid":500,"settlement_amount":497.5,"settlement_fee":2.5,"transaction_status":"success","sender":{"name":"UMAR BADAMASI","account_number":"9067376357","bank":"OPay"},"receiver":{"name":"Rahausub-Uma(Paymentpoint)","account_number":"6631005359","bank":"PalmPay"},"customer":{"name":"Umar Badamasi","email":"badamasiu486@gmail.com","phone":null,"customer_id":"536f33dc40c9f6d7937742c6f33c99f1f1b31bbe"},"description":"Your payment has been successfully processed.","timestamp":"2026-07-04T22:23:53.127809Z"}
+[2026-07-04 22:23:53] WARNING: Signature mismatch (processing anyway)
+[2026-07-04 22:23:53] FIELDS: event=payment_successful amount=500 acc=6631005359 ref=feb2f7fc3bd554d950251c84b0c73e29ecea9025 sender=UMAR BADAMASI customerEmail=badamasiu486@gmail.com
+[2026-07-04 22:23:53] USER: badamasiu486@gmail.com (id=508)
+[2026-07-04 22:23:53] PROCEED: crediting N500 to badamasiu486@gmail.com
+[2026-07-04 22:23:53] WALLET: N10 → N510
+[2026-07-04 22:23:53] HISTORY: recorded
+[2026-07-04 22:26:35] RECEIVED: {"notification_status":"payment_successful","transaction_id":"feb2f7fc3bd554d950251c84b0c73e29ecea9025","amount_paid":500,"settlement_amount":497.5,"settlement_fee":2.5,"transaction_status":"success","sender":{"name":"UMAR BADAMASI","account_number":"9067376357","bank":"OPay"},"receiver":{"name":"Rahausub-Uma(Paymentpoint)","account_number":"6631005359","bank":"PalmPay"},"customer":{"name":"Umar Badamasi","email":"badamasiu486@gmail.com","phone":null,"customer_id":"536f33dc40c9f6d7937742c6f33c99f1f1b31bbe"},"description":"Your payment has been successfully processed.","timestamp":"2026-07-04T22:23:53.127809Z"}
+[2026-07-04 22:26:35] WARNING: Signature mismatch (processing anyway)
+[2026-07-04 22:26:35] FIELDS: event=payment_successful amount=500 acc=6631005359 ref=feb2f7fc3bd554d950251c84b0c73e29ecea9025 sender=UMAR BADAMASI customerEmail=badamasiu486@gmail.com
+[2026-07-04 22:26:35] USER: badamasiu486@gmail.com (id=508)
+[2026-07-04 22:26:35] SKIP: duplicate ref feb2f7fc3bd554d950251c84b0c73e29ecea9025 already processed
+[2026-07-05 19:13:40] RECEIVED: {"notification_status":"payment_successful","transaction_id":"32757c300089a4b1337fd250ba5f2760fedd0f29","amount_paid":100,"settlement_amount":99.5,"settlement_fee":0.5,"transaction_status":"success","sender":{"name":"SAGIRU GARBA","account_number":"8065488451","bank":"OPay"},"receiver":{"name":"Rahausub-Mah(Paymentpoint)","account_number":"6683940358","bank":"PalmPay"},"customer":{"name":"Mahmud","email":"softwareclone100@gmail.com","phone":null,"customer_id":"0d3cb1e7593eb66fce8dce2cf89a1e3c78ffbac1"},"description":"Your payment has been successfully processed.","timestamp":"2026-07-05T19:13:39.823336Z"}
+[2026-07-05 19:13:40] WARNING: Signature mismatch (processing anyway)
+[2026-07-05 19:13:40] FIELDS: event=payment_successful amount=100 acc=6683940358 ref=32757c300089a4b1337fd250ba5f2760fedd0f29 sender=SAGIRU GARBA customerEmail=softwareclone100@gmail.com
+[2026-07-05 19:13:40] USER: softwareclone100@gmail.com (id=439)
+[2026-07-05 19:13:40] PROCEED: crediting N100 to softwareclone100@gmail.com
+[2026-07-05 19:13:40] WALLET: N290 → N390
+[2026-07-05 19:13:40] HISTORY: recorded
+[2026-07-05 19:17:48] RECEIVED: {"notification_status":"payment_successful","transaction_id":"32757c300089a4b1337fd250ba5f2760fedd0f29","amount_paid":100,"settlement_amount":99.5,"settlement_fee":0.5,"transaction_status":"success","sender":{"name":"SAGIRU GARBA","account_number":"8065488451","bank":"OPay"},"receiver":{"name":"Rahausub-Mah(Paymentpoint)","account_number":"6683940358","bank":"PalmPay"},"customer":{"name":"Mahmud","email":"softwareclone100@gmail.com","phone":null,"customer_id":"0d3cb1e7593eb66fce8dce2cf89a1e3c78ffbac1"},"description":"Your payment has been successfully processed.","timestamp":"2026-07-05T19:13:39.823336Z"}
+[2026-07-05 19:17:48] WARNING: Signature mismatch (processing anyway)
+[2026-07-05 19:17:48] FIELDS: event=payment_successful amount=100 acc=6683940358 ref=32757c300089a4b1337fd250ba5f2760fedd0f29 sender=SAGIRU GARBA customerEmail=softwareclone100@gmail.com
+[2026-07-05 19:17:48] USER: softwareclone100@gmail.com (id=439)
+[2026-07-05 19:17:48] SKIP: duplicate ref 32757c300089a4b1337fd250ba5f2760fedd0f29 already processed
+[2026-07-07 09:02:41] RECEIVED: {"notification_status":"payment_successful","transaction_id":"94b0a218643790ae3a57bdc3250bad666a64c19b","amount_paid":500,"settlement_amount":497.5,"settlement_fee":2.5,"transaction_status":"success","sender":{"name":"UMAR BADAMASI","account_number":"9067376357","bank":"OPay"},"receiver":{"name":"Rahausub-Uma(Paymentpoint)","account_number":"6631005359","bank":"PalmPay"},"customer":{"name":"Umar Badamasi","email":"badamasiu486@gmail.com","phone":null,"customer_id":"536f33dc40c9f6d7937742c6f33c99f1f1b31bbe"},"description":"Your payment has been successfully processed.","timestamp":"2026-07-07T09:02:40.929232Z"}
+[2026-07-07 09:02:41] WARNING: Signature mismatch (processing anyway)
+[2026-07-07 09:02:41] FIELDS: event=payment_successful amount=500 acc=6631005359 ref=94b0a218643790ae3a57bdc3250bad666a64c19b sender=UMAR BADAMASI customerEmail=badamasiu486@gmail.com
+[2026-07-07 09:02:41] USER: badamasiu486@gmail.com (id=508)
+[2026-07-07 09:02:41] PROCEED: crediting N500 to badamasiu486@gmail.com
+[2026-07-07 09:02:41] WALLET: N15 → N515
+[2026-07-07 09:02:41] HISTORY: recorded
+[2026-07-07 09:07:11] RECEIVED: {"notification_status":"payment_successful","transaction_id":"94b0a218643790ae3a57bdc3250bad666a64c19b","amount_paid":500,"settlement_amount":497.5,"settlement_fee":2.5,"transaction_status":"success","sender":{"name":"UMAR BADAMASI","account_number":"9067376357","bank":"OPay"},"receiver":{"name":"Rahausub-Uma(Paymentpoint)","account_number":"6631005359","bank":"PalmPay"},"customer":{"name":"Umar Badamasi","email":"badamasiu486@gmail.com","phone":null,"customer_id":"536f33dc40c9f6d7937742c6f33c99f1f1b31bbe"},"description":"Your payment has been successfully processed.","timestamp":"2026-07-07T09:02:40.929232Z"}
+[2026-07-07 09:07:11] WARNING: Signature mismatch (processing anyway)
+[2026-07-07 09:07:11] FIELDS: event=payment_successful amount=500 acc=6631005359 ref=94b0a218643790ae3a57bdc3250bad666a64c19b sender=UMAR BADAMASI customerEmail=badamasiu486@gmail.com
+[2026-07-07 09:07:11] USER: badamasiu486@gmail.com (id=508)
+[2026-07-07 09:07:11] SKIP: duplicate ref 94b0a218643790ae3a57bdc3250bad666a64c19b already processed
+[2026-07-07 09:09:34] RECEIVED: {"notification_status":"payment_successful","transaction_id":"72a6bbc40d6361603977fd43fc1c3ca8e865b900","amount_paid":500,"settlement_amount":497.5,"settlement_fee":2.5,"transaction_status":"success","sender":{"name":"UMAR BADAMASI","account_number":"9067376357","bank":"OPay"},"receiver":{"name":"Rahausub-Uma(Paymentpoint)","account_number":"6631005359","bank":"PalmPay"},"customer":{"name":"Umar Badamasi","email":"badamasiu486@gmail.com","phone":null,"customer_id":"536f33dc40c9f6d7937742c6f33c99f1f1b31bbe"},"description":"Your payment has been successfully processed.","timestamp":"2026-07-07T09:09:34.088329Z"}
+[2026-07-07 09:09:34] WARNING: Signature mismatch (processing anyway)
+[2026-07-07 09:09:34] FIELDS: event=payment_successful amount=500 acc=6631005359 ref=72a6bbc40d6361603977fd43fc1c3ca8e865b900 sender=UMAR BADAMASI customerEmail=badamasiu486@gmail.com
+[2026-07-07 09:09:34] USER: badamasiu486@gmail.com (id=508)
+[2026-07-07 09:09:34] PROCEED: crediting N500 to badamasiu486@gmail.com
+[2026-07-07 09:09:34] WALLET: N515 → N1015
+[2026-07-07 09:09:34] HISTORY: recorded
+[2026-07-07 09:12:05] RECEIVED: {"notification_status":"payment_successful","transaction_id":"72a6bbc40d6361603977fd43fc1c3ca8e865b900","amount_paid":500,"settlement_amount":497.5,"settlement_fee":2.5,"transaction_status":"success","sender":{"name":"UMAR BADAMASI","account_number":"9067376357","bank":"OPay"},"receiver":{"name":"Rahausub-Uma(Paymentpoint)","account_number":"6631005359","bank":"PalmPay"},"customer":{"name":"Umar Badamasi","email":"badamasiu486@gmail.com","phone":null,"customer_id":"536f33dc40c9f6d7937742c6f33c99f1f1b31bbe"},"description":"Your payment has been successfully processed.","timestamp":"2026-07-07T09:09:34.088329Z"}
+[2026-07-07 09:12:05] WARNING: Signature mismatch (processing anyway)
+[2026-07-07 09:12:05] FIELDS: event=payment_successful amount=500 acc=6631005359 ref=72a6bbc40d6361603977fd43fc1c3ca8e865b900 sender=UMAR BADAMASI customerEmail=badamasiu486@gmail.com
+[2026-07-07 09:12:05] USER: badamasiu486@gmail.com (id=508)
+[2026-07-07 09:12:05] SKIP: duplicate ref 72a6bbc40d6361603977fd43fc1c3ca8e865b900 already processed
+[2026-07-18 13:42:34] RECEIVED: {"notification_status":"payment_successful","transaction_id":"632cedef8c79a3558e987bb50b71700829a8935c","amount_paid":500,"settlement_amount":497.5,"settlement_fee":2.5,"transaction_status":"success","sender":{"name":"UMAR BADAMASI","account_number":"9067376357","bank":"OPay"},"receiver":{"name":"Rahausub-Uma(Paymentpoint)","account_number":"6631005359","bank":"PalmPay"},"customer":{"name":"Umar Badamasi","email":"badamasiu486@gmail.com","phone":null,"customer_id":"536f33dc40c9f6d7937742c6f33c99f1f1b31bbe"},"description":"Your payment has been successfully processed.","timestamp":"2026-07-18T13:42:34.247695Z"}
+[2026-07-18 13:42:34] WARNING: Signature mismatch (processing anyway)
+[2026-07-18 13:42:34] FIELDS: event=payment_successful amount=500 acc=6631005359 ref=632cedef8c79a3558e987bb50b71700829a8935c sender=UMAR BADAMASI customerEmail=badamasiu486@gmail.com
+[2026-07-18 13:42:34] USER: badamasiu486@gmail.com (id=508)
+[2026-07-18 13:42:34] PROCEED: crediting N500 to badamasiu486@gmail.com
+[2026-07-18 13:42:34] WALLET: N25 → N525
+[2026-07-18 13:42:34] HISTORY: recorded
+[2026-07-18 13:46:47] RECEIVED: {"notification_status":"payment_successful","transaction_id":"632cedef8c79a3558e987bb50b71700829a8935c","amount_paid":500,"settlement_amount":497.5,"settlement_fee":2.5,"transaction_status":"success","sender":{"name":"UMAR BADAMASI","account_number":"9067376357","bank":"OPay"},"receiver":{"name":"Rahausub-Uma(Paymentpoint)","account_number":"6631005359","bank":"PalmPay"},"customer":{"name":"Umar Badamasi","email":"badamasiu486@gmail.com","phone":null,"customer_id":"536f33dc40c9f6d7937742c6f33c99f1f1b31bbe"},"description":"Your payment has been successfully processed.","timestamp":"2026-07-18T13:42:34.247695Z"}
+[2026-07-18 13:46:47] WARNING: Signature mismatch (processing anyway)
+[2026-07-18 13:46:47] FIELDS: event=payment_successful amount=500 acc=6631005359 ref=632cedef8c79a3558e987bb50b71700829a8935c sender=UMAR BADAMASI customerEmail=badamasiu486@gmail.com
+[2026-07-18 13:46:47] USER: badamasiu486@gmail.com (id=508)
+[2026-07-18 13:46:47] SKIP: duplicate ref 632cedef8c79a3558e987bb50b71700829a8935c already processed
+[2026-11-17 17:49:32] RECEIVED: {"eventType":"ACCOUNT_ACTIVITY","eventData":{"accountType":"MAIN","accountName":"ADILTECH DIGITAL SOLUTIONS LTD","accountNumber":"8065994362","activityType":"TRANSACTION","amount":8000,"currency":"566","balanceBefore":8030.01,"balanceAfter":30.01,"reference":"DEBIT_SOURCE_MFDS12220261117184930000587CAX1AR_DEBIT_0","narration":"MFDS12220261117184930000587CAX1AR/#/MFDS12220261117184930000587CAX1AR/#/KMz/#/Moniepoint Micr/#/4005706454","activityTime":"2026-11-17 07:49:PM","metadata":{"sourceAccountName":"ADILTECH DIGITAL SOLUTIONS LTD","sourceAccountNumber":"5297787921","sourceBankCode":"50515"}}}
+[2026-11-17 17:49:32] FIELDS: event= amount=0 acc= ref=pp_6afc93ac15be3 sender=Unknown Sender customerEmail=
+[2026-11-17 17:49:32] ERROR: invalid amount (0)
+[2026-11-17 17:49:33] RECEIVED: {"eventType":"ACCOUNT_ACTIVITY","eventData":{"accountType":"MAIN","accountName":"ADILTECH DIGITAL SOLUTIONS LTD","accountNumber":"8065994362","activityType":"TRANSACTION","amount":8000,"currency":"566","balanceBefore":8030.01,"balanceAfter":30.01,"reference":"DEBIT_SOURCE_MFDS12220261117184930000587CAX1AR_DEBIT_0","narration":"MFDS12220261117184930000587CAX1AR/#/MFDS12220261117184930000587CAX1AR/#/KMz/#/Moniepoint Micr/#/4005706454","activityTime":"2026-11-17 07:49:PM","metadata":{"sourceAccountName":"ADILTECH DIGITAL SOLUTIONS LTD","sourceAccountNumber":"5297787921","sourceBankCode":"50515"}}}
+[2026-11-17 17:49:33] FIELDS: event= amount=0 acc= ref=pp_6afc93ad0e7ef sender=Unknown Sender customerEmail=
+[2026-11-17 17:49:33] ERROR: invalid amount (0)
+[2026-11-17 17:51:07] RECEIVED: {"eventType":"ACCOUNT_ACTIVITY","eventData":{"accountType":"MAIN","accountName":"ADILTECH DIGITAL SOLUTIONS LTD","accountNumber":"8065994362","activityType":"TRANSACTION","amount":8000,"currency":"566","balanceBefore":8030.01,"balanceAfter":30.01,"reference":"DEBIT_SOURCE_MFDS12220261117184930000587CAX1AR_DEBIT_0","narration":"MFDS12220261117184930000587CAX1AR/#/MFDS12220261117184930000587CAX1AR/#/KMz/#/Moniepoint Micr/#/4005706454","activityTime":"2026-11-17 07:49:PM","metadata":{"sourceAccountName":"ADILTECH DIGITAL SOLUTIONS LTD","sourceAccountNumber":"5297787921","sourceBankCode":"50515"}}}
+[2026-11-17 17:51:07] FIELDS: event= amount=0 acc= ref=pp_6afc940bede6c sender=Unknown Sender customerEmail=
+[2026-11-17 17:51:07] ERROR: invalid amount (0)
+[2026-11-17 17:54:05] RECEIVED: {"eventType":"ACCOUNT_ACTIVITY","eventData":{"accountType":"MAIN","accountName":"ADILTECH DIGITAL SOLUTIONS LTD","accountNumber":"8065994362","activityType":"TRANSACTION","amount":8000,"currency":"566","balanceBefore":8030.01,"balanceAfter":30.01,"reference":"DEBIT_SOURCE_MFDS12220261117184930000587CAX1AR_DEBIT_0","narration":"MFDS12220261117184930000587CAX1AR/#/MFDS12220261117184930000587CAX1AR/#/KMz/#/Moniepoint Micr/#/4005706454","activityTime":"2026-11-17 07:49:PM","metadata":{"sourceAccountName":"ADILTECH DIGITAL SOLUTIONS LTD","sourceAccountNumber":"5297787921","sourceBankCode":"50515"}}}
+[2026-11-17 17:54:05] FIELDS: event= amount=0 acc= ref=pp_6afc94bda3c49 sender=Unknown Sender customerEmail=
+[2026-11-17 17:54:05] ERROR: invalid amount (0)
+[2026-11-17 17:59:05] RECEIVED: {"eventType":"ACCOUNT_ACTIVITY","eventData":{"accountType":"MAIN","accountName":"ADILTECH DIGITAL SOLUTIONS LTD","accountNumber":"8065994362","activityType":"TRANSACTION","amount":8000,"currency":"566","balanceBefore":8030.01,"balanceAfter":30.01,"reference":"DEBIT_SOURCE_MFDS12220261117184930000587CAX1AR_DEBIT_0","narration":"MFDS12220261117184930000587CAX1AR/#/MFDS12220261117184930000587CAX1AR/#/KMz/#/Moniepoint Micr/#/4005706454","activityTime":"2026-11-17 07:49:PM","metadata":{"sourceAccountName":"ADILTECH DIGITAL SOLUTIONS LTD","sourceAccountNumber":"5297787921","sourceBankCode":"50515"}}}
+[2026-11-17 17:59:05] FIELDS: event= amount=0 acc= ref=pp_6afc95e92848e sender=Unknown Sender customerEmail=
+[2026-11-17 17:59:05] ERROR: invalid amount (0)
+[2026-11-18 11:32:20] RECEIVED: 
+[2026-11-18 11:32:20] ERROR: empty payload
+[2026-11-18 11:33:15] RECEIVED: 
+[2026-11-18 11:33:15] ERROR: empty payload
+[2026-11-18 11:35:54] RECEIVED: 
+[2026-11-18 11:35:54] ERROR: empty payload
+[2026-11-18 11:40:18] RECEIVED: 
+[2026-11-18 11:40:18] ERROR: empty payload
